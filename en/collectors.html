@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collectors app — Marlon</title>
+  <meta name="description" content="Interactive browser demo of Marlon's Collectors app: manage, buy and sell collectibles.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/collectors.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/collectors.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/collectors.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/collectors.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Collectors app — Marlon">
+  <meta property="og:description" content="Manage a sample collection, add items and try the buying and selling workflow.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/collectors.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — interactive Collectors app demo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=collectors-demo-1">
+  <noscript>
+    <style>#theme-toggle { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch colour theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Language">
+            <ul role="list">
+              <li><a href="../collectors.html" lang="nl" hreflang="nl">NL</a></li>
+              <li><a href="./collectors.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <h1>Collectors app</h1>
+      <p class="role">Interactive demo — manage, buy and sell collections</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="about-the-project">
+        <h2 id="about-the-project">About the project</h2>
+        <p>
+          In 2022, I built a mobile application for buying, selling and
+          managing collections such as cards, stamps and coins. The
+          user interface was built in XML, the functionality was
+          developed in C# and data was stored in SQLite.
+        </p>
+        <p>
+          Below is a standalone browser demonstration of that workflow. You can
+          manage sample items, search your collection, add items to your
+          wishlist and update their sale status. This is a browser adaptation
+          with sample data stored locally, not a connection to the original
+          C# application or SQLite database.
+        </p>
+      </section>
+
+      <section aria-labelledby="try-the-app">
+        <h2 id="try-the-app">Try the app</h2>
+        <p class="collectors-section-intro">
+          Manage a small sample collection. Changes stay on this
+          device in the browser as long as local storage is available.
+        </p>
+
+        <div class="collectors-app" id="collectors-app">
+          <noscript><p class="collectors-noscript">Enable JavaScript to use the interactive collection demo.</p></noscript>
+          <div class="collectors-app-heading">
+            <div>
+              <p class="collectors-eyebrow">My collection</p>
+              <h3>A home for remarkable finds.</h3>
+              <p class="collectors-subtitle">An overview of what you own, are looking for or want to sell.</p>
+            </div>
+            <div class="collectors-heading-actions no-print">
+              <button type="button" class="button ghost" id="collectors-reset">Reset sample</button>
+              <button type="button" class="button primary" id="collectors-add">+ Add item</button>
+            </div>
+          </div>
+
+          <dl class="collectors-stats">
+            <div><dt>Active items</dt><dd id="stat-total">0</dd></div>
+            <div><dt>For sale</dt><dd id="stat-sale">0</dd></div>
+            <div><dt>Wishlist</dt><dd id="stat-wishlist">0</dd></div>
+            <div><dt>Estimated value</dt><dd id="stat-value">€ 0,00</dd></div>
+          </dl>
+
+          <div class="collectors-toolbar no-print">
+            <div class="collectors-search-wrap">
+              <label for="collectors-search">Search</label>
+              <input id="collectors-search" type="search" placeholder="Search by name or note…" autocomplete="off">
+            </div>
+            <div>
+              <label for="collectors-category">Category</label>
+              <select id="collectors-category">
+                <option value="all">All categories</option>
+                <option value="card">Cards</option>
+                <option value="stamp">Stamps</option>
+                <option value="coin">Coins</option>
+              </select>
+            </div>
+            <div>
+              <label for="collectors-sort">Sort by</label>
+              <select id="collectors-sort">
+                <option value="recent">Recently added</option>
+                <option value="name">Name (A–Z)</option>
+                <option value="value-desc">Value (high–low)</option>
+                <option value="value-asc">Value (low–high)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="collectors-filterbar no-print" role="group" aria-label="Filter by status">
+            <button type="button" class="collectors-filter is-active" data-status-filter="all" aria-pressed="true">All <span id="count-all">0</span></button>
+            <button type="button" class="collectors-filter" data-status-filter="owned" aria-pressed="false">Collection <span id="count-owned">0</span></button>
+            <button type="button" class="collectors-filter" data-status-filter="sale" aria-pressed="false">For sale <span id="count-sale">0</span></button>
+            <button type="button" class="collectors-filter" data-status-filter="wishlist" aria-pressed="false">Wishlist <span id="count-wishlist">0</span></button>
+            <button type="button" class="collectors-filter" data-status-filter="sold" aria-pressed="false">Sold <span id="count-sold">0</span></button>
+          </div>
+
+          <div class="collectors-results-line">
+            <p id="collectors-results-count">0 items</p>
+            <p class="collectors-local-note">Stored locally <span aria-hidden="true">·</span> No account needed</p>
+          </div>
+
+          <div class="collectors-grid" id="collectors-grid" aria-label="Collectibles" role="list"></div>
+          <div class="collectors-empty" id="collectors-empty" hidden>
+            <span class="collectors-empty-mark" aria-hidden="true">⌕</span>
+            <h4>No items found</h4>
+            <p>Adjust your search or filters, or add a new item.</p>
+            <button type="button" class="button ghost" id="collectors-clear-filters">Clear filters</button>
+          </div>
+
+          <p class="collectors-app-footnote" id="collectors-storage-note">
+            Demo storage: your changes are saved locally in this browser. Use “Reset sample” to start over.
+          </p>
+          <p class="visually-hidden" id="collectors-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How it works</h2>
+        <p>
+          The demo includes sample cards, stamps and coins. Use the search
+          and filters to find items. Open an item to see its details and
+          change its status: from wishlist to collection, from collection
+          to for sale, and eventually to sold.
+        </p>
+        <p>
+          New items can be added, edited and deleted. The browser stores
+          your changes locally. There is deliberately no real payment
+          function, account registration or external marketplace connection.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Back to CV</a></p>
+      <p>Part of <a href="./">the CV site</a>.</p>
+      <p ><a href="changelog.html">Changelog</a></p>
+    </footer>
+  </div>
+
+  <dialog class="collectors-dialog" id="collectors-item-dialog" aria-labelledby="collectors-item-dialog-title">
+    <div class="collectors-dialog-head">
+      <div>
+        <p class="collectors-eyebrow">Item details</p>
+        <h2 id="collectors-item-dialog-title">Collectible</h2>
+      </div>
+      <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog">×</button>
+    </div>
+    <div class="collectors-detail-content" id="collectors-detail-content"></div>
+    <div class="collectors-dialog-actions" id="collectors-detail-actions"></div>
+  </dialog>
+
+  <dialog class="collectors-dialog" id="collectors-form-dialog" aria-labelledby="collectors-form-title">
+    <div class="collectors-dialog-head">
+      <div>
+        <p class="collectors-eyebrow">My collection</p>
+        <h2 id="collectors-form-title">Add item</h2>
+      </div>
+      <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog">×</button>
+    </div>
+    <form id="collectors-item-form" class="collectors-form">
+      <input type="hidden" id="collectors-item-id" name="id">
+      <div class="collectors-form-field collectors-form-field-wide">
+        <label for="collectors-name">Name *</label>
+        <input id="collectors-name" name="name" type="text" maxlength="70" required autocomplete="off" placeholder="e.g. Commemorative stamp 1986">
+      </div>
+      <div class="collectors-form-field">
+        <label for="collectors-type">Category *</label>
+        <select id="collectors-type" name="type" required>
+          <option value="card">Card</option>
+          <option value="stamp">Stamp</option>
+          <option value="coin">Coin</option>
+        </select>
+      </div>
+      <div class="collectors-form-field">
+        <label for="collectors-condition">Condition</label>
+        <select id="collectors-condition" name="condition">
+          <option value="Mint">Mint</option>
+          <option value="Excellent">Excellent</option>
+          <option value="Very good" selected>Very good</option>
+          <option value="Good">Good</option>
+          <option value="Fair">Fair</option>
+        </select>
+      </div>
+      <div class="collectors-form-field">
+        <label for="collectors-status">Status *</label>
+        <select id="collectors-status" name="status" required>
+          <option value="owned">In collection</option>
+          <option value="sale">For sale</option>
+          <option value="wishlist">Wishlist</option>
+          <option value="sold">Sold</option>
+        </select>
+      </div>
+      <div class="collectors-form-field">
+        <label for="collectors-value">Value / asking price (€)</label>
+        <input id="collectors-value" name="value" type="number" min="0" max="1000000" step="0.01" value="0">
+      </div>
+      <div class="collectors-form-field collectors-form-field-wide">
+        <label for="collectors-notes">Notes</label>
+        <textarea id="collectors-notes" name="notes" rows="3" maxlength="240" placeholder="Origin, edition, details…"></textarea>
+      </div>
+      <p class="collectors-form-help">These are sample details. No payment is processed.</p>
+      <div class="collectors-dialog-actions">
+        <button type="button" class="button ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="button primary" id="collectors-save">Save item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../collectors.js?v=collectors-demo-1" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

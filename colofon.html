@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoe deze site is gebouwd — Marlon</title>
+  <meta name="description" content="De technische keuzes achter de CV-site van Marlon: cascade layers, oklch(), light-dark(), native dialog en progressieve verbetering.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/colofon.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/colofon.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/colofon.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/colofon.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Hoe deze site is gebouwd — Marlon">
+  <meta property="og:description" content="De technische keuzes achter de CV-site.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/colofon.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marlon — Hoe deze site is gebouwd">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="/cv-site/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "href_matches": "/*" },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <noscript>
+    <style>
+      .actions-row { display: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar inhoud</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Terug naar de CV</a>
+        <div class="actions-row">
+          <button type="button" class="button" data-cmdk-open aria-keyshortcuts="Meta+K Control+K">
+            Zoeken <kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Thema wisselen">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+        <nav class="lang-switch" aria-label="Taal / Language">
+          <ul role="list">
+            <li><a href="colofon.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+            <li><a href="en/colofon.html" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </nav>
+      </div>
+      <h1>Hoe deze site is gebouwd</h1>
+      <p class="role">Keuzes, beperkingen en verificatie</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+      <section aria-labelledby="waarom">
+        <h2 id="waarom">Waarom deze pagina</h2>
+        <p>
+          Een CV-site is zelf een portfolio. Deze pagina legt vast
+          <em>welke</em> keuzes ik heb gemaakt en <em>waarom</em> — niet als
+          verantwoording, maar omdat de redenering achter een technische keuze
+          meer zegt dan de keuze zelf.
+        </p>
+      </section>
+
+      <section aria-labelledby="uitgangspunten">
+        <h2 id="uitgangspunten">Uitgangspunten</h2>
+        <p>
+          Geen framework, geen build-stap, geen third-party requests. De hele
+          site is drie bestanden HTML, één stylesheet en een klein script van
+          ongeveer 9&nbsp;KB (ongeminifieerd). Alles hieronder volgt uit die
+          beperking.
+        </p>
+      </section>
+
+      <section aria-labelledby="architectuur">
+        <h2 id="architectuur">Architectuur</h2>
+        <p>
+          De site is expres klein gehouden. Alles wat je hieronder ziet, past
+          in één repository zonder build-stap.
+        </p>
+
+        <figure class="architecture" aria-label="Architectuur van de CV-site">
+          <ol class="arch-row" role="list">
+            <li><strong>HTML</strong><span>structuur</span></li>
+            <li><strong>CSS</strong><span>presentatie</span></li>
+            <li><strong>JS</strong><span>interactie</span></li>
+          </ol>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <ol class="arch-row" role="list">
+            <li><strong>Playwright</strong><span>PDF-generatie</span></li>
+            <li><strong>GitHub Actions</strong><span>validatie · tests · Lighthouse</span></li>
+          </ol>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+          <ol class="arch-row" role="list">
+            <li><strong>GitHub Pages</strong><span>statische hosting</span></li>
+          </ol>
+          <figcaption>
+            Van bron tot publicatie — geen bundler, geen framework, geen
+            third-party requests.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="keuzes">
+        <h2 id="keuzes">Keuzes</h2>
+
+        <article class="entry">
+          <h3>Cascade layers</h3>
+          <p>
+            Bovenaan de stylesheet staat
+            <code>@layer reset, fonts, tokens, base, layout, components, utilities, print;</code>.
+            Daarmee is de volgorde waarin regels winnen expliciet, in plaats van
+            het gevolg van specificiteit en bronvolgorde. Een <code>.entry h3</code>
+            in <code>components</code> verliest van een gelijke regel in
+            <code>print</code>, ook al staat die eerder — dat is precies wat je
+            wilt, en het scheelt specificity-hacks.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Kleur in <code>oklch()</code> met <code>light-dark()</code></h3>
+          <p>
+            Het palet staat één keer in <code>:root</code>, in een perceptueel
+            kleurmodel. <code>light-dark()</code> kiest per token de lichte of
+            donkere variant op basis van <code>color-scheme</code>. Gevolg: geen
+            tweede <code>:root</code>-blok in een media query, en de donkere
+            variant is een bewuste keuze per token in plaats van een
+            kleurinversie van het lichte thema.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Themawissel via <code>color-scheme</code></h3>
+          <p>
+            De toggle zet <code>data-theme</code> op <code>&lt;html&gt;</code> en
+            daarmee <code>color-scheme</code>. De CSS herdeclareert geen enkel
+            kleurtoken — <code>light-dark()</code> herberekent vanzelf. Een
+            inline script in <code>&lt;head&gt;</code> leest de opgeslagen keuze
+            vóór de eerste paint, zodat er geen flits van het verkeerde thema is.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Native <code>&lt;dialog&gt;</code> voor de command palette</h3>
+          <p>
+            <code>showModal()</code> geeft focus trapping, Escape-afhandeling en
+            focusherstel gratis. Dat is browserspecifiek gedrag dat ik niet
+            zelf hoef te onderhouden en niet subtiel fout kan implementeren.
+            De rest van de palette — filteren, pijltjestoetsen,
+            <code>aria-activedescendant</code> — is gewoon JavaScript van
+            ongeveer 100 regels.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Progressieve verbetering</h3>
+          <p>
+            Zet JavaScript uit: de site leest en navigeert nog steeds, en op de
+            CV-pagina werkt ook de PDF-download. Wat verdwijnt is de command
+            palette en de themawissel — op beide pagina's. De toggle volgt het
+            systeemthema tot je expliciet kiest — daarna onthoudt hij je keuze.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>PDF als build-artefact</h3>
+          <p>
+            De PDF wordt gegenereerd met Playwright tegen de print-stylesheet,
+            niet handmatig geëxporteerd. Eén commando
+            (<code>npm run pdf</code>), reproduceerbaar, en de CI faalt als het
+            resultaat meer dan twee pagina's telt. De PDF is dus geen apart
+            document dat kan afwijken — het is een render van dezelfde HTML.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Taalwissel</h3>
+          <p>
+            Beide taalversies verwijzen naar elkaar met
+            <code>hreflang</code>, en elke link in de taalwissel draagt
+            <code>lang</code> en <code>hreflang</code>. De huidige taal heeft
+            <code>aria-current="page"</code>. De wissel werkt zonder JavaScript,
+            want het zijn twee gewone anchor-links.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Typografische details</h3>
+          <p>
+            <code>text-wrap: balance</code> op koppen,
+            <code>text-wrap: pretty</code> op alinea's,
+            <code>font-variant-numeric: tabular-nums</code> op datums zodat ze
+            verticaal uitlijnen, en een fluïde typeschaal met
+            <code>clamp()</code> in plaats van breakpoints. Geen van deze is
+            zichtbaar tot je ze weglaat.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Container queries voor de vaardighedengrid</h3>
+          <p>
+            De <code>.skills</code>-lijst reageert op de breedte van zijn
+            container, niet op die van de viewport. Daardoor werkt hetzelfde
+            component in een smalle kolom en over de volle breedte, zonder
+            media query per context.
+          </p>
+        </article>
+
+        <article class="entry">
+          <h3>Print-stylesheet in een eigen layer</h3>
+          <p>
+            De <code>print</code>-layer staat als laatste in de cascade, zodat
+            hij tokens en componenten kan overschrijven zonder
+            <code>!important</code>. Interactieve elementen — palette, toggle,
+            skip-link — hebben <code>.no-print</code> of worden in de
+            print-layer verborgen.
+          </p>
+        </article>
+      </section>
+
+      <section aria-labelledby="verificatie">
+        <h2 id="verificatie">Verificatie</h2>
+        <ul>
+          <li>HTML gevalideerd met <code>html-validate</code>; elke push.</li>
+          <li>Links gecontroleerd met <code>lychee</code>; externe links inbegrepen.</li>
+          <li>Lighthouse (mobiel, 4× CPU-throttle): performance 99, accessibility 100, best practices 100, SEO 100.</li>
+          <li>Contrast gecontroleerd volgens WCAG AA in beide thema's.</li>
+          <li><code>pdftotext cv.pdf</code> levert leesbare tekst op — de PDF is geen afbeelding.</li>
+          <li>Printvoorbeeld gecontroleerd op twee pagina's.</li>
+          <li>Getest met JavaScript uit, met <code>prefers-reduced-motion: reduce</code>, en op 360&nbsp;px breed.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="weggelaten">
+        <h2 id="weggelaten">Bewust weggelaten</h2>
+        <ul>
+          <li>
+            <strong>Een framework.</strong> Voor drie pagina's voegt React of
+            Next.js bytes en complexiteit toe zonder dat de site er beter van
+            wordt. De "geen JavaScript"-claim was eerder een beperking; met de
+            palette en toggle is het een keuze — en de keuze is het punt.
+          </li>
+          <li>
+            <strong>Een blog.</strong> Een blog met één post is erger dan geen
+            blog. Als ik iets te zeggen heb, komt het hier of op GitHub.
+          </li>
+          <li>
+            <strong>Animaties die <code>prefers-reduced-motion</code> negeren.</strong>
+            Elke beweging is een enhancement met een <code>@supports</code>- of
+            media-guard, nooit een afhankelijkheid.
+          </li>
+          <li>
+            <strong>Een contactformulier.</strong> Een formulier zonder backend
+            die ik zelf beheer is een spam- en beveiligingsoppervlak zonder
+            winst. <code>mailto:</code> werkt.
+          </li>
+          <li>
+            <strong>Analytics.</strong> Geen third-party scripts, geen cookies,
+            geen tracking. De site laadt wat hij nodig heeft en verder niets.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="bron">
+        <h2 id="bron">Broncode</h2>
+        <p>
+          De volledige bron staat op
+          <a href="https://github.com/MZdev93/cv-site">github.com/MZdev93/cv-site</a>.
+          Vrij te lezen, te forken en van te leren.
+        </p>
+      </section>
+
+    </main>
+
+    <footer class="site-footer no-print">
+      <a href="./" class="button ghost">← Terug naar de CV</a>
+      <p>Laatst bijgewerkt <time datetime="2026-12">december 2026</time>.</p>
+      <p ><a href="changelog.html">Changelog</a></p>
+    </footer>
+  </div>
+
+  <!-- [html-validate-disable prefer-native-element] -->
+  <!-- The ARIA combobox pattern is correct here: this is a searchable
+       command palette, not a form select. A native <select> cannot
+       filter by typing or render arbitrary command entries. -->
+  <dialog class="cmdk" id="cmdk" aria-label="Snelnavigatie">
+    <input type="search" role="combobox" aria-expanded="false"
+           aria-controls="cmdk-list" aria-autocomplete="list"
+           aria-label="Zoek in de pagina"
+           placeholder="Ga naar…" autocomplete="off">
+    <ul id="cmdk-list" role="listbox" aria-label="Opdrachten"></ul>
+    <p id="cmdk-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  </dialog>
+  <!-- [html-validate-enable prefer-native-element] -->
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

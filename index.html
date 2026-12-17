@@ -1,238 +1,355 @@
-<!doctype html>
-<html lang="NL">
+<!DOCTYPE html>
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marlon Zawodniak — CV</title>
-  <meta name="description" content="CV van Marlon Zawodniak — junior software developer, C# en Python.">
-  <meta name="author" content="Marlon Zawodniak">
+  <title>Marlon — CV</title>
+  <meta name="description" content="CV van Marlon — junior software developer, C# en Python.">
+  <meta name="author" content="Marlon">
   <meta name="color-scheme" content="light dark">
   <meta name="format-detection" content="telephone=no">
-  <link rel="canonical" href="https://MZdev93.github.io/cv-site//">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/">
 
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Marlon Zawodniak — CV">
+  <meta property="og:title" content="Marlon — CV">
   <meta property="og:description" content="Junior software developer, C# en Python.">
-  <meta property="og:url" content="https://MZdev93.github.io/cv-site/">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/">
   <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
-  <meta name="twitter:card" content="">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marlon — Junior software developer">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b5fff'/><text x='50' y='70' font-family='system-ui' font-size='50' font-weight='700' fill='white' text-anchor='middle'>[VV]</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="/cv-site/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    })();
+  </script>
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "href_matches": "/*" },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="copy-email.css">
+
+  <noscript>
+    <style>
+      .actions-row { display: none; }
+    </style>
+  </noscript>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Marlon Zawodniak",
+    "name": "Marlon",
     "jobTitle": "Junior Software Developer",
-    "url": "mzdev93.github.io/cv-site",
-    "address": { "@type": "PostalAddress", "addressLocality": "Roermond", "addressCountry": "Nederland" },
-    "knowsAbout": ["C#", "Python", "SQL", "HTML", "CSS", "XML", "Scrum", "UML"],
-    "alumniOf": { "@type": "Hogeschool", "name": "Zuyd" },
-    "sameAs": ["https://github.com/MZdev93", "https://www.linkedin.com/in/[]"]
+    "url": "https://mzdev93.github.io/cv-site/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Roermond", "addressCountry": "NL" },
+    "knowsAbout": ["C#", "Python", "SQL", "HTML", "CSS", "XML", "Scrum", "UML", "TDD"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Zuyd Hogeschool" },
+    "sameAs": ["https://github.com/MZdev93", "https://www.linkedin.com/in/REPLACE_ME"]
   }
   </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Naar inhoud</a>
 
-  <header class="site-header">
-    <h1>Marlon Zawodniak</h1>
-    <p class="print-only">mzdev93.github.io/cv-site</p>
-    <p class="role">Junior Software Developer · C# &amp; Python</p>
+  <div class="layout">
 
-    <ul class="contact">
-      <li><a href="mailto:Marlonnl@Hotmail.com">Marlonnl@Hotmail.com</a></li>
-      <li><a href="https://github.com/MZdev93">github.com/MZdev93</a></li>
-      <li><a href="https://www.linkedin.com/in/[]]">linkedin.com/in/[]</a></li>
-      <li>Roermond, Nederland</li>
-    </ul>
-
-    <p class="actions no-print">
-      <a class="button" href="cv.pdf" download>Download CV (PDF)</a>
-    </p>
-  </header>
-
-  <main id="main">
-
-    <section aria-labelledby="profiel">
-      <h2 id="profiel">Profiel</h2>
-      <p>
-        Junior software developer met een afgeronde HBO AD-ICT (profiel Development, 2023).<br>
-        Bouwde in C# en XML een presentatietrainer voor Services Campus van requirements
-        tot oplevering.<br>
-        Doorliep in opleiding en project de volledige ontwikkelketen:
-        eisen ophalen, modelleren in UML, testen en opleveren.<br>
-        Zoekt een rol waarin C# en Python centraal staan.
-      </p>
-    </section>
-
-    <section aria-labelledby="projecten">
-      <h2 id="projecten">Projecten</h2>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>LEGO-robot — doolhof navigeren</h3>
-          <p class="entry-meta"><time datetime="2021">2021</time> · Python</p>
-        </div>
-        <ul>
-          <li>Robot die zelfstandig een doolhof doorloopt, geprogrammeerd in Python.</li>
-          <li>Mijn rol: robot geassemblerd, sensordata uitgelezen, navigatiealgoritme geschreven en robot gekalibreerd.</li>
+    <aside class="rail">
+      <nav class="lang-switch no-print" aria-label="Taal / Language">
+        <ul role="list">
+          <li><a href="./" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+          <li><a href="en/" lang="en" hreflang="en">EN</a></li>
         </ul>
-      </article>
+      </nav>
 
-<article class="entry">
-        <div class="entry-head">
-          <h3>Party planner</h3>
-          <p class="entry-meta"><time datetime="2022">2022</time> · C#, SQL</p>
-        </div>
-        <ul>
-          <li>Feesten plannen, gasten beheren.</li>
-          <li>Mijn rol: UI gebouwd, database ontworpen, CRUD-functionaliteit gebouwd, getest.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Quiz-app</h3>
-          <p class="entry-meta"><time datetime="2022">2022</time> · C#, SQL</p>
-        </div>
-        <ul>
-          <li>Aanmaken en spelen van een quiz.</li>
-          <li>Mijn rol: vragen en scores opgeslagen in SQL database, UI gebouwd, logica getest.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Collectors app</h3>
-          <p class="entry-meta"><time datetime="2022">2022</time> · C#, XML, SQLite</p>
-        </div>
-        <ul>
-          <li>Mobiele app voor het kopen, verkopen en beheren van verzamelingen zoals kaarten postzegels en munten.</li>
-          <li>Mijn rol: UI gebouwd in XML, functionaliteiten ontwikkeld in C# en gegevensopslag in SQLite database.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Camera tracker</h3>
-          <p class="entry-meta"><time datetime="2022">2022</time> · HTML, CSS</p>
-        </div>
-        <ul>
-          <li>Tracken van publieke cameras.</li>
-          <li>Mijn rol: UI gebouwd in HTML en CSS en CRUD-functionaliteit.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Presentatietrainer — Brightlands Smart Services Campus</h3>
-          <p class="entry-meta"><time datetime="2023">2023</time> · C#, XML</p>
-        </div>
-        <ul>
-          <li>Applicatie waarmee diverse doelgroepen presentaties kunnen oefenen.</li>
-          <li>Mijn rol: requirements opgehaald bij opdrachtgevers, wireframes gemaakt, verbeteringen aangebracht en getest.</li>
-          <li>Resultaat: voldaan aan de eisen vam het afstuderen en in gebruik bij universiteit voor verdere ontwikkeling.</li>
-        </ul>
-      </article>
-
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Deze CV site</h3>
-          <p class="entry-meta">
-            <a href="https://github.com/MZdev93/cv-site">Bron</a> · <time datetime="2026">2026</time>
-          </p>
-        </div>
-        <p>
-          Statische site, handgeschreven HTML en CSS, geen JavaScript. Apart printstylesheet
-          voor de PDF.
+      <div class="rail-head">
+        <p class="eyebrow no-print">Curriculum vitae — 2026</p>
+        <h1>Marlon</h1>
+        <p class="role">Junior software developer</p>
+        <p class="stack">C# · Python · SQL</p>
+        <p class="availability no-print">
+          <span class="dot" aria-hidden="true"></span>
+          Beschikbaar per direct
         </p>
-      </article>
-    </section>
+        <p class="print-only">mzdev93.github.io/cv-site</p>
+      </div>
 
-    <section aria-labelledby="ervaring">
-      <h2 id="ervaring">Ervaring</h2>
+      <ul class="contact" role="list">
+        <li>
+          <span class="label">E-mail</span>
+          <div class="contact-email-row">
+            <a href="mailto:Marlonnl@Hotmail.com">Marlonnl@Hotmail.com</a>
+            <button type="button" class="copy-email-button no-print" data-copy-email hidden aria-label="E-mailadres kopiëren" title="E-mailadres kopiëren">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+              </svg>
+            </button>
+          </div>
+        </li>
+        <li>
+          <span class="label">GitHub</span>
+          <a href="https://github.com/MZdev93">MZdev93</a>
+        </li>
+        <li>
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/REPLACE_ME">REPLACE_ME</a>
+        </li>
+        <li>
+          <span class="label">Locatie</span>
+          <span>Roermond, Nederland</span>
+        </li>
+      </ul>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Stageaire</h3>
-          <p class="entry-meta">
-            <span class="org">Brightlands Smart Services Campus - Heerlen</span> ·
-            <time datetime="2023">2023</time>
-          </p>
+      <div class="actions no-print">
+        <a class="button primary" href="cv.pdf" download>Download CV (PDF)</a>
+        <div class="actions-row">
+          <button type="button" class="button" data-cmdk-open aria-keyshortcuts="Meta+K Control+K">
+            Zoeken <kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Thema wisselen">
+            <span aria-hidden="true">◐</span>
+          </button>
         </div>
-        <ul>
-          <li>Aan een afstudeeropdracht gewerkt - de presentatietrainer.</li>
-        </ul>
-      </article>
+      </div>
+    </aside>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Diverse bijbaantjes</h3>
-          <p class="entry-meta">
-            <time datetime="2008">2008</time> – <time datetime="2026">2026</time>
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="profiel">
+        <h2 id="profiel"><span class="num" aria-hidden="true">01</span>Profiel</h2>
+        <p class="lede">
+          Junior software developer met een afgeronde HBO AD-ICT (profiel
+          Development, 2023). Bouwde in C# en XML een presentatietrainer voor
+          Services Campus, van requirements tot oplevering.
+        </p>
+        <p>
+          Doorliep in opleiding en project de volledige ontwikkelketen: eisen
+          ophalen, modelleren in UML, testen en opleveren. Daarnaast projecten
+          in Python, SQL en HTML/CSS — van een navigerende LEGO-robot tot deze
+          site.
+        </p>
+        <p>
+          Zoekt een junior developerrol waarin C# of Python centraal staat.
+        </p>
+      </section>
+
+      <section aria-labelledby="projecten">
+        <h2 id="projecten"><span class="num" aria-hidden="true">02</span>Projecten</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Presentatietrainer</h3>
+            <p class="entry-meta"><span class="org">Brightlands Smart Services Campus - Heerlen</span> · <time datetime="2023">2023</time> · C#, XML</p>
+          </div>
+          <ul>
+            <li>Presentatietrainer voor verschillende doelgroepen met spraak-, gezichts-, oog- en houdingsdetectie.</li>
+            <li>Controleerde of woorden correct werden uitgesproken; requirements opgehaald, wireframes ontworpen, verbeteringen aangebracht en getest.</li>
+            <li>Resultaat: voldaan aan de eisen van het afstuderen; in gebruik bij de universiteit voor verdere ontwikkeling.</li>
+          </ul>
+          <p><a href="presentation.html">Bekijk project →</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Collectors app</h3>
+            <p class="entry-meta"><time datetime="2022">2022</time> · C#, XML, SQLite</p>
+          </div>
+          <ul>
+            <li>Mobiele app voor het kopen, verkopen en beheren van verzamelingen zoals kaarten, postzegels en munten.</li>
+            <li>UI gebouwd in XML, functionaliteiten ontwikkeld in C# en gegevensopslag in SQLite.</li>
+          </ul>
+          <p><a href="collectors.html">Probeer de demo →</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>LEGO-robot — doolhof navigeren</h3>
+            <p class="entry-meta"><time datetime="2021">2021</time> · Python</p>
+          </div>
+          <ul>
+            <li>Robot die zelfstandig een doolhof doorloopt, geprogrammeerd in Python.</li>
+            <li>Robot geassembleerd, sensordata uitgelezen, navigatiealgoritme geschreven en gekalibreerd.</li>
+          </ul>
+          <p><a href="demo.html">Probeer de demo →</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Party planner</h3>
+            <p class="entry-meta"><time datetime="2022">2022</time> · C#, SQL</p>
+          </div>
+          <ul>
+            <li>Feesten plannen en gasten beheren.</li>
+            <li>UI gebouwd, database ontworpen, CRUD-functionaliteit gebouwd en getest.</li>
+          </ul>
+          <p><a href="party.html">Probeer de demo →</a></p>
+        </article>
+
+        <h2 class="print-only print-continuation">02 Projecten (vervolg)</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Quiz-app</h3>
+            <p class="entry-meta"><time datetime="2022">2022</time> · C#, SQL</p>
+          </div>
+          <ul>
+            <li>Aanmaken en spelen van een quiz.</li>
+            <li>Vragen en scores opgeslagen in SQL, UI gebouwd, logica getest.</li>
+          </ul>
+          <p><a href="quiz.html">Probeer de demo →</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Camera tracker</h3>
+            <p class="entry-meta"><time datetime="2022">2022</time> · HTML, CSS</p>
+          </div>
+          <ul>
+            <li>Spreadsheet-achtige website voor het beheren van gegevens van openbare camera's.</li>
+            <li>CRUD-functionaliteit voor naam, locatie, datum en coördinaten.</li>
+          </ul>
+          <p><a href="camera.html">Probeer de demo →</a></p>
+        </article>
+
+        <article class="entry entry-compact">
+          <div class="entry-head">
+            <h3>Calculator</h3>
+            <p class="entry-meta"><time datetime="2021">2021</time> · Python</p>
+          </div>
+          <p>Rekenmachine voor optellen, aftrekken, vermenigvuldigen en delen.</p>
+          <p><a href="calculator.html">Probeer de demo →</a></p>
+        </article>
+
+        <article class="entry entry-compact">
+          <div class="entry-head">
+            <h3>Galgje</h3>
+            <p class="entry-meta"><time datetime="2021">2021</time> · Python</p>
+          </div>
+          <p>Woordraadspel waarbij de speler een verborgen woord letter voor letter raadt.</p>
+          <p><a href="hangman.html">Probeer de demo →</a></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Deze CV-site</h3>
+            <p class="entry-meta">
+              <a href="https://github.com/MZdev93/cv-site">Bron</a> ·
+              <time datetime="2026">2026</time> · HTML, CSS, JS
+            </p>
+          </div>
+          <p>
+            Statische site met moderne CSS (<code>@layer</code>, <code>oklch()</code>,
+            <code>light-dark()</code>, container queries) en een klein stukje
+            JavaScript voor themawissel en command palette. Alles progressief
+            verbeterd — de site werkt zonder JS.
           </p>
-        </div>
-        <ul>
-        </ul>
-      </article>
-    </section>
+        </article>
+      </section>
 
-    <section aria-labelledby="opleiding">
-      <h2 id="opleiding">Opleiding</h2>
+      <section aria-labelledby="ervaring">
+        <h2 id="ervaring"><span class="num" aria-hidden="true">03</span>Ervaring</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Stagiair</h3>
+            <p class="entry-meta"><span class="org">Brightlands Smart Services Campus - Heerlen</span> · <time datetime="2023">2023</time></p>
+          </div>
+          <ul>
+            <li>Afstudeeropdracht: de presentatietrainer (zie Projecten).</li>
+          </ul>
+        </article>
+      </section>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>HAVO-EM</h3>
-          <p class="entry-meta">
-            <span class="org">VAVO - Gilde opleidingen, Roermond</span> ·
-            <time datetime="2012">2012</time> – <time datetime="2016">2016</time>
-          </p>
-        </div>
-      </article>
+      <section aria-labelledby="opleiding">
+        <h2 id="opleiding"><span class="num" aria-hidden="true">04</span>Opleiding</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>HBO AD-ICT, profiel Development</h3>
+            <p class="entry-meta"><span class="org">Zuyd Hogeschool - Heerlen</span> · <time datetime="2021">2021</time> – <time datetime="2023">2023</time></p>
+          </div>
+          <ul>
+            <li>Volledige ontwikkelketen: SMART-requirements, wireframes, development, testing.</li>
+            <li>Projectmatig samenwerken in grotere teams (Scrum, UML).</li>
+          </ul>
+        </article>
 
-      <article class="entry">
-        <div class="entry-head">
-          <h3>HBO AD-ICT, profiel Development</h3>
-          <p class="entry-meta">
-            <span class="org">Zuyd Hogeschool, Heerlen</span> ·
-            <time datetime="2021">2021</time> – <time datetime="2023">2023</time>
-          </p>
-        </div>
-        <ul>
-          <li>Doorliep de volledige ontwikkelketen: SMART-requirements, wireframes, development, testing.</li>
-          <li>Projectmatig samenwerken in grotere teams (Scrum, UML).</li>
-        </ul>
-      </article>
+        <article class="entry">
+          <div class="entry-head">
+            <h3>HAVO-EM</h3>
+            <p class="entry-meta"><span class="org">Gilde Opleidingen - Roermond - VAVO</span> · <time datetime="2012">2012</time> – <time datetime="2016">2016</time></p>
+          </div>
+        </article>
+      </section>
 
-    </section>
+      <section aria-labelledby="vaardigheden">
+        <h2 id="vaardigheden"><span class="num" aria-hidden="true">05</span>Vaardigheden</h2>
+        <dl class="skills">
+          <dt>Talen</dt><dd>C#, Python, SQL</dd>
+          <dt>Web</dt><dd>HTML, CSS, XML</dd>
+          <dt>Data</dt><dd>Microsoft SQL Server, SQLite</dd>
+          <dt>Methoden</dt><dd>Scrum, UML, requirements engineering, TDD</dd>
+          <dt>Versiebeheer</dt><dd>Git</dd>
+        </dl>
+      </section>
 
-    <section aria-labelledby="vaardigheden">
-      <h2 id="vaardigheden">Vaardigheden</h2>
-      <dl class="skills">
-        <dt>Talen</dt><dd>C#, Python, SQL</dd>
-        <dt>Web</dt><dd>HTML, CSS, XML</dd>
-        <dt>Data</dt><dd>Microsoft SQL Server, SQLite</dd>
-        <dt>Methoden</dt><dd>Scrum, UML, requirements engineering, TDD</dd>
-        <dt>Versiebeheer</dt><dd>Git</dd>
-      </dl>
-    </section>
+      <section aria-labelledby="talen">
+        <h2 id="talen"><span class="num" aria-hidden="true">06</span>Talen</h2>
+        <dl class="skills">
+          <dt>Nederlands</dt><dd>Moedertaal</dd>
+          <dt>Duits</dt><dd>Uitstekend</dd>
+          <dt>Engels</dt><dd>Uitstekend</dd>
+        </dl>
+      </section>
 
-    <section aria-labelledby="talen">
-      <h2 id="talen">Talen</h2>
-      <dl class="skills">
-        <dt>Nederlands</dt><dd>Moedertaal</dd>
-        <dt>Duits</dt><dd>Uitstekend</dd>
-        <dt>Engels</dt><dd>Uitstekend</dd>
-      </dl>
-    </section>
+      <footer class="site-footer no-print">
+        <p><a href="colofon.html">Hoe deze site is gebouwd</a></p>
+        <p>Laatst bijgewerkt <time datetime="2026-12">december 2026</time></p>
+        <p><a href="changelog.html">Changelog</a></p>
+      </footer>
+    </main>
+  </div>
 
-  </main>
+  <!-- [html-validate-disable prefer-native-element] -->
+  <!-- The ARIA combobox pattern is correct here: this is a searchable
+       command palette, not a form select. A native <select> cannot
+       filter by typing or render arbitrary command entries. -->
+  <dialog class="cmdk" id="cmdk" aria-label="Snelnavigatie">
+    <input type="search" role="combobox" aria-expanded="false"
+           aria-controls="cmdk-list" aria-autocomplete="list"
+           aria-label="Zoek in de pagina"
+           placeholder="Ga naar…" autocomplete="off">
+    <ul id="cmdk-list" role="listbox" aria-label="Opdrachten"></ul>
+    <p id="cmdk-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  </dialog>
+  <!-- [html-validate-enable prefer-native-element] -->
 
-  <footer class="site-footer no-print">
-    <p>Laatst bijgewerkt <time datetime="2026-12">december 2026</time>.</p>
-  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="main.js" defer></script>
+  <script src="copy-email.js" defer></script>
 </body>
 </html>

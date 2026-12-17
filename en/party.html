@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Party planner — Marlon</title>
+  <meta name="description" content="Marlon's interactive Party planner demo: create events and manage guest lists.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/party.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/party.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/party.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/party.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Party planner — Marlon">
+  <meta property="og:description" content="Plan sample events, manage guests and track RSVP statuses.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/party.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — interactive Party planner demo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=party-demo-1">
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch colour theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Language / Taal">
+            <ul role="list">
+              <li><a href="../party.html" lang="nl" hreflang="nl">NL</a></li>
+              <li><a href="./party.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <h1>Party planner</h1>
+      <p class="role">Interactive demo — plan events and manage guests</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="about-project">
+        <h2 id="about-project">About the project</h2>
+        <p>
+          In 2022, I built a Party planner in C# and SQL. The application was
+          designed to plan parties and manage guests. I built the user interface,
+          designed the database, and implemented and tested the CRUD functionality.
+        </p>
+        <p>
+          Below is a standalone browser adaptation of that core workflow. You can
+          create and manage multiple events, add or edit guests, and track RSVP
+          statuses. The demo uses sample data and local browser storage; it is not
+          connected to the original C# application or SQL database.
+        </p>
+      </section>
+
+      <section aria-labelledby="try-planner">
+        <h2 id="try-planner">Try the planner</h2>
+        <p class="party-section-intro">
+          Choose an event to view its guest list. Add your own event or change the
+          sample data; changes are kept locally in this browser.
+        </p>
+
+        <div class="party-app" id="party-app">
+          <noscript><p class="party-noscript">Enable JavaScript to use the interactive planner.</p></noscript>
+          <div class="party-app-heading">
+            <div>
+              <p class="party-eyebrow">Event overview</p>
+              <h3>Plans in place, everyone invited.</h3>
+              <p class="party-subtitle">A clear overview of your events and guests.</p>
+            </div>
+            <div class="party-heading-actions no-print">
+              <button type="button" class="button ghost" id="party-reset">Reset sample</button>
+              <button type="button" class="button primary" id="party-add-event">+ Add event</button>
+            </div>
+          </div>
+
+          <div class="party-event-toolbar no-print">
+            <div>
+              <label for="party-event-picker">Selected event</label>
+              <select id="party-event-picker"></select>
+            </div>
+          </div>
+
+          <div class="party-event-card" id="party-event-card">
+            <div class="party-event-copy">
+              <p class="party-eyebrow">Current event</p>
+              <h3 id="party-event-name">Summer garden party</h3>
+              <div class="party-event-meta">
+                <span id="party-event-date">22 August 2027</span>
+                <span id="party-event-time">18:30</span>
+                <span id="party-event-location">City garden</span>
+              </div>
+            </div>
+            <div class="party-event-actions no-print">
+              <button type="button" class="button ghost" id="party-edit-event">Edit event</button>
+              <button type="button" class="button danger" id="party-delete-event">Delete</button>
+            </div>
+          </div>
+
+          <dl class="party-stats">
+            <div><dt>Guests</dt><dd id="party-stat-total">0</dd></div>
+            <div><dt>Attending</dt><dd id="party-stat-accepted">0</dd></div>
+            <div><dt>Awaiting reply</dt><dd id="party-stat-pending">0</dd></div>
+            <div><dt>Declined</dt><dd id="party-stat-declined">0</dd></div>
+          </dl>
+
+          <section class="party-guests-section" aria-labelledby="party-guests-heading">
+            <div class="party-section-heading">
+              <div>
+                <p class="party-eyebrow">Guest list</p>
+                <h3 id="party-guests-heading">Invitations and responses</h3>
+              </div>
+              <button type="button" class="button primary no-print" id="party-add-guest">+ Add guest</button>
+            </div>
+
+            <div class="party-guest-toolbar no-print">
+              <div>
+                <label for="party-guest-search">Search</label>
+                <input id="party-guest-search" type="search" placeholder="Search by name or email…" autocomplete="off">
+              </div>
+              <div class="party-filterbar" role="group" aria-label="Filter by RSVP status">
+                <button type="button" class="party-filter is-active" data-rsvp-filter="all" aria-pressed="true">Everyone <span id="party-count-all">0</span></button>
+                <button type="button" class="party-filter" data-rsvp-filter="accepted" aria-pressed="false">Attending <span id="party-count-accepted">0</span></button>
+                <button type="button" class="party-filter" data-rsvp-filter="pending" aria-pressed="false">Pending <span id="party-count-pending">0</span></button>
+                <button type="button" class="party-filter" data-rsvp-filter="declined" aria-pressed="false">Declined <span id="party-count-declined">0</span></button>
+                <button type="button" class="button ghost" id="party-clear-filters" hidden>Clear filters</button>
+              </div>
+            </div>
+
+            <div class="party-guest-list" id="party-guest-list" role="list" aria-label="Guests"></div>
+            <div class="party-empty" id="party-empty" hidden>
+              <span aria-hidden="true">✳</span>
+              <h4>No guests found</h4>
+              <p>Adjust your search or filter, or add a guest.</p>
+            </div>
+          </section>
+
+          <div class="party-app-footer">
+            <p id="party-storage-note">Demo storage: your changes are saved locally in this browser. No invitations are sent.</p>
+            <p class="party-results-count" id="party-results-count">0 guests</p>
+          </div>
+          <p class="visually-hidden" id="party-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="party-how-heading">
+        <h2 id="party-how-heading">How it works</h2>
+        <p>
+          Create an event and manage a separate guest list for each party. Guests
+          can be added, edited and removed. RSVP statuses can be changed directly,
+          and the overview statistics update automatically.
+        </p>
+        <p>
+          This is a demonstration of the planning and CRUD workflow using sample
+          data. The browser version does not send real invitations or connect to
+          an external database or account system.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Back to CV</a></p>
+      <p>Part of <a href="./">the CV site</a>.</p>
+    </footer>
+  </div>
+
+  <dialog class="party-dialog" id="party-event-dialog" aria-labelledby="party-event-dialog-title">
+    <form class="party-form" id="party-event-form">
+      <div class="party-dialog-head">
+        <div>
+          <p class="party-eyebrow">Event details</p>
+          <h2 id="party-event-dialog-title">New event</h2>
+        </div>
+        <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <div class="party-form-grid">
+        <div class="party-form-field party-form-wide">
+          <label for="party-event-title">Event name *</label>
+          <input id="party-event-title" name="title" type="text" maxlength="80" required autocomplete="off" placeholder="E.g. Birthday party">
+        </div>
+        <div class="party-form-field">
+          <label for="party-event-date-input">Date *</label>
+          <input id="party-event-date-input" name="date" type="date" required>
+        </div>
+        <div class="party-form-field">
+          <label for="party-event-time-input">Time *</label>
+          <input id="party-event-time-input" name="time" type="time" required>
+        </div>
+        <div class="party-form-field party-form-wide">
+          <label for="party-event-location-input">Location *</label>
+          <input id="party-event-location-input" name="location" type="text" maxlength="100" required autocomplete="off" placeholder="E.g. City garden, Roermond">
+        </div>
+      </div>
+      <div class="party-dialog-actions">
+        <button type="button" class="button ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="button primary" id="party-event-save">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="party-dialog" id="party-guest-dialog" aria-labelledby="party-guest-dialog-title">
+    <form class="party-form" id="party-guest-form">
+      <div class="party-dialog-head">
+        <div>
+          <p class="party-eyebrow">Guest management</p>
+          <h2 id="party-guest-dialog-title">Add guest</h2>
+        </div>
+        <button type="button" class="icon-button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <div class="party-form-grid">
+        <div class="party-form-field party-form-wide">
+          <label for="party-guest-name">Name *</label>
+          <input id="party-guest-name" name="name" type="text" maxlength="70" required autocomplete="name" placeholder="E.g. Alex de Vries">
+        </div>
+        <div class="party-form-field party-form-wide">
+          <label for="party-guest-email">Email address</label>
+          <input id="party-guest-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="alex@example.com">
+        </div>
+        <div class="party-form-field">
+          <label for="party-guest-group">Group</label>
+          <select id="party-guest-group" name="group">
+            <option value="Friends">Friends</option>
+            <option value="Family">Family</option>
+            <option value="Work">Work</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="party-form-field">
+          <label for="party-guest-rsvp">RSVP status</label>
+          <select id="party-guest-rsvp" name="rsvp">
+            <option value="pending">Awaiting reply</option>
+            <option value="accepted">Attending</option>
+            <option value="declined">Declined</option>
+          </select>
+        </div>
+      </div>
+      <p class="party-form-help">These are sample details. No email or invitation will be sent.</p>
+      <div class="party-dialog-actions">
+        <button type="button" class="button ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="button primary" id="party-guest-save">Save guest</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../party.js?v=party-demo-1" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

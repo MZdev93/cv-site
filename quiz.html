@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz-app — Marlon</title>
+  <meta name="description" content="Interactieve quizdemo van Marlon: acht vragen over softwareontwikkeling, met directe feedback en scoreoverzicht.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/quiz.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/quiz.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/quiz.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/quiz.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quiz-app — Marlon">
+  <meta property="og:description" content="Probeer een korte, interactieve quiz over softwareontwikkeling.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/quiz.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — interactieve quizdemo">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="/cv-site/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=quiz-demo-1">
+  <noscript>
+    <style>#theme-toggle { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar inhoud</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Terug naar de CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Schakel naar ander thema">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Taal / Language">
+            <ul role="list">
+              <li><a href="./quiz.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+              <li><a href="en/quiz.html" lang="en" hreflang="en">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <h1>Quiz-app</h1>
+      <p class="role">Interactieve demo — vragen, antwoorden en score</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="over-het-project">
+        <h2 id="over-het-project">Over het project</h2>
+        <p>
+          In 2022 bouwde ik een quiz-app in C# en SQL. De applicatie draaide om
+          het aanmaken en spelen van quizzen, met vragen en scores die in een
+          database werden opgeslagen.
+        </p>
+        <p>
+          Hieronder staat een aparte browserdemo van de speelervaring. Je
+          beantwoordt vragen over softwareontwikkeling, krijgt direct feedback
+          en ziet na afloop je score. Deze demonstratie gebruikt een ingebouwde
+          vragenlijst en is geen verbinding met de oorspronkelijke SQL-database.
+        </p>
+      </section>
+
+      <section aria-labelledby="probeer-de-quiz">
+        <h2 id="probeer-de-quiz">Probeer de quiz</h2>
+        <p class="quiz-section-intro">
+          Acht vragen, vier antwoordmogelijkheden per vraag. Er is geen tijdslimiet;
+          neem rustig de tijd om de feedback te bekijken.
+        </p>
+
+        <div class="quiz-app" id="quiz-app">
+          <div class="quiz-intro" id="quiz-intro">
+            <div class="quiz-intro-copy">
+              <p class="quiz-eyebrow">Korte kennistest</p>
+              <h3>Hoe scherp is je softwarekennis?</h3>
+              <p>
+                Van SQL en C# tot testen en versiebeheer. Beantwoord de vragen
+                en bekijk na afloop welke onderwerpen je al beheerst.
+              </p>
+              <button type="button" class="button primary" id="quiz-start">
+                Start de quiz <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <dl class="quiz-facts">
+              <div>
+                <dt>Vragen</dt>
+                <dd>08</dd>
+              </div>
+              <div>
+                <dt>Per vraag</dt>
+                <dd>4 opties</dd>
+              </div>
+              <div>
+                <dt>Tijd</dt>
+                <dd>Geen limiet</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="quiz-game" id="quiz-game" hidden>
+            <div class="quiz-topline">
+              <div>
+                <p class="quiz-eyebrow">Softwareontwikkeling</p>
+                <p class="quiz-counter" id="quiz-counter">Vraag 1 van 8</p>
+              </div>
+              <p class="quiz-score"><span>Score</span> <strong id="quiz-score">0</strong><span> / 8</span></p>
+            </div>
+
+            <div
+              class="quiz-progress-track"
+              id="quiz-progress-track"
+              role="progressbar"
+              aria-label="Voortgang van de quiz"
+              aria-valuemin="0"
+              aria-valuemax="8"
+              aria-valuenow="0"
+              aria-valuetext="Nog niet gestart">
+              <span class="quiz-progress-fill" id="quiz-progress-fill"></span>
+            </div>
+
+            <div class="quiz-question-area">
+              <p class="quiz-topic" id="quiz-topic">SQL</p>
+              <h3 class="quiz-question" id="quiz-question" tabindex="-1">Wat doet een INNER JOIN?</h3>
+              <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            </div>
+
+            <div class="quiz-feedback" id="quiz-feedback" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden>
+              <p class="quiz-feedback-title" id="quiz-feedback-title"></p>
+              <p id="quiz-feedback-copy"></p>
+            </div>
+
+            <div class="quiz-navigation">
+              <p id="quiz-navigation-hint">Kies het beste antwoord.</p>
+              <button type="button" class="button primary" id="quiz-next" disabled>
+                Volgende vraag <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <div class="quiz-result-mark" aria-hidden="true">✓</div>
+            <p class="quiz-eyebrow">Quiz afgerond</p>
+            <h3 id="quiz-result-title" tabindex="-1">Goed gedaan</h3>
+            <p id="quiz-result-copy"></p>
+            <div class="quiz-result-score">
+              <strong id="quiz-final-score">0 / 8</strong>
+              <span id="quiz-final-percent">0%</span>
+            </div>
+            <div class="quiz-review-wrap" id="quiz-review-wrap" hidden>
+              <h4>Om nog eens te bekijken</h4>
+              <ul class="quiz-review" id="quiz-review"></ul>
+            </div>
+            <button type="button" class="button primary" id="quiz-restart">
+              Nog een keer spelen <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="quiz-footnote">
+          De vragen worden per spel in een andere volgorde getoond. Je score wordt
+          alleen tijdens deze sessie bijgehouden en niet naar een server verstuurd.
+        </p>
+        <noscript>
+          <p>De interactieve quiz heeft JavaScript nodig. De projectbeschrijving hierboven blijft beschikbaar.</p>
+        </noscript>
+      </section>
+
+      <section aria-labelledby="werking">
+        <h2 id="werking">Hoe de demo werkt</h2>
+        <p>
+          De quiz gebruikt een vaste set voorbeeldvragen in JavaScript. Bij de
+          start worden de vragen en antwoordopties geschud. Na een keuze worden
+          de antwoorden vergrendeld, verschijnt een korte uitleg en wordt de
+          voortgang bijgewerkt.
+        </p>
+        <p>
+          Aan het einde zie je je totaalscore en, waar nodig, de onderwerpen om
+          nog eens te bekijken. De demo draait volledig in de browser en gebruikt
+          geen account, server of externe bibliotheek.
+        </p>
+        <p>
+          De broncode van deze browserdemo staat op
+          <a href="https://github.com/MZdev93/cv-site/blob/main/quiz.js">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Terug naar de CV</a></p>
+      <p>Onderdeel van <a href="./">de CV-site</a>.</p>
+      <p ><a href="changelog.html">Changelog</a></p>
+    </footer>
+  </div>
+
+  <script src="quiz.js?v=quiz-demo-1" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

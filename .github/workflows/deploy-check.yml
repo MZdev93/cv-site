@@ -1,0 +1,82 @@
+name: deploy-check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Wait for GitHub Pages to publish the homepage
+        run: |
+          base="https://mzdev93.github.io/cv-site"
+          for attempt in $(seq 1 18); do
+            code=$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" --location --max-time 20 "$base/" || true)
+            if [ "$code" = "200" ]; then
+              echo "GitHub Pages is responding."
+              exit 0
+            fi
+            echo "Attempt $attempt: homepage returned ${code:-no response}; retrying in 10 seconds."
+            sleep 10
+          done
+          echo "::error::GitHub Pages did not publish the homepage within 3 minutes."
+          exit 1
+
+      - name: Verify live pages and assets
+        run: |
+          base="https://mzdev93.github.io/cv-site"
+          fail=0
+
+          check() {
+            code=$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" --location --max-time 20 "$1" || true)
+            if [ "$code" != "200" ]; then
+              echo "::error::$1 returned ${code:-no response}"
+              fail=1
+            else
+              echo "OK $1"
+            fi
+          }
+
+          check "$base/"
+          check "$base/en/"
+          check "$base/colofon.html"
+          check "$base/en/colofon.html"
+          check "$base/demo.html"
+          check "$base/en/demo.html"
+          check "$base/quiz.html"
+          check "$base/en/quiz.html"
+          check "$base/collectors.html"
+          check "$base/en/collectors.html"
+          check "$base/party.html"
+          check "$base/en/party.html"
+          check "$base/presentation.html"
+          check "$base/en/presentation.html"
+          check "$base/calculator.html"
+          check "$base/en/calculator.html"
+          check "$base/hangman.html"
+          check "$base/en/hangman.html"
+          check "$base/styles.css"
+          check "$base/main.js"
+          check "$base/demo.js"
+          check "$base/quiz.js"
+          check "$base/collectors.js"
+          check "$base/party.js"
+          check "$base/presentation.js"
+          check "$base/calculator.js"
+          check "$base/hangman.js"
+          check "$base/fonts/fraunces.woff2"
+          check "$base/fonts/inter.woff2"
+          check "$base/cv.pdf"
+          check "$base/cv-en.pdf"
+          check "$base/og.png"
+          check "$base/apple-touch-icon.png"
+          check "$base/sitemap.xml"
+          check "$base/robots.txt"
+
+          exit "$fail"

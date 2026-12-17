@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera tracker — Marlon</title>
+  <meta name="description" content="Projectshowcase van Marlon's Camera tracker: een spreadsheet-achtige website voor het beheren van openbare cameragegevens.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/camera.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/camera.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/camera.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/camera.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Camera tracker — Marlon">
+  <meta property="og:description" content="Een spreadsheet-achtige beheerwebsite voor openbare cameragegevens.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/camera.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — Camera tracker projectshowcase">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="/cv-site/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=camera-tracker-3">
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar inhoud</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Terug naar de CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Schakel naar ander thema">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Taal / Language">
+            <ul role="list">
+              <li><a href="./camera.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+              <li><a href="en/camera.html" lang="en" hreflang="en">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <h1>Camera tracker</h1>
+      <p class="role">Projectdemo — openbare cameragegevens beheren</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="camera-about-heading">
+        <h2 id="camera-about-heading">Over het project</h2>
+        <p>
+          De Camera tracker was een eenvoudige website om gegevens van openbare camera's
+          te registreren en te beheren. De interface werkte als een spreadsheet: een
+          overzichtelijke tabel met velden zoals naam, locatie, datum en coördinaten.
+        </p>
+        <p>
+          De belangrijkste functionaliteit bestond uit CRUD-bewerkingen: records toevoegen,
+          bekijken, aanpassen en verwijderen. Deze uitgebreidere showcase toont ook hoe een
+          register registratie- en controletijden, tijdzones, cameratype, status, kijkrichting,
+          beheerder en bronnotities kan vastleggen. Die extra velden verduidelijken een mogelijk
+          gegevensmodel; ze zijn geen bewering dat al deze velden in de oorspronkelijke versie zaten.
+          Het project beheerde cameragegevens en geen live camerabeelden.
+        </p>
+      </section>
+
+      <section aria-labelledby="camera-demo-heading">
+        <div class="camera-section-heading">
+          <div>
+            <p class="camera-eyebrow">Schematische browseradaptatie</p>
+            <h2 id="camera-demo-heading">Cameraregister</h2>
+          </div>
+          <p>Een tabelgerichte manier om registraties bij te houden.</p>
+        </div>
+
+        <div class="camera-app" id="camera-app">
+          <noscript><p class="camera-noscript">Schakel JavaScript in om de interactieve tabel te gebruiken.</p></noscript>
+          <div class="camera-app-topbar">
+            <div class="camera-app-brand">
+              <span class="camera-app-mark" aria-hidden="true">◫</span>
+              <div><strong>CAMERA REGISTER</strong><span>DATA MANAGEMENT</span></div>
+            </div>
+            <span class="camera-demo-chip">VOORBEELDDATA</span>
+          </div>
+
+          <div class="camera-app-content">
+            <div class="camera-app-heading">
+              <div>
+                <p class="camera-eyebrow">Gegevensoverzicht</p>
+                <h3>Openbare camera's</h3>
+                <p>Beheer registraties, tijdstippen, locaties en technische gegevens.</p>
+              </div>
+              <div class="camera-heading-actions no-print">
+                <button type="button" class="button ghost" id="camera-reset">Voorbeeld herstellen</button>
+                <button type="button" class="button ghost" id="camera-export">Exporteer CSV</button>
+                <button type="button" class="button primary" id="camera-add">+ Camera toevoegen</button>
+              </div>
+            </div>
+
+            <dl class="camera-stats">
+              <div><dt>Registraties</dt><dd id="camera-stat-total">0</dd></div>
+              <div><dt>Actief</dt><dd id="camera-stat-active">0</dd></div>
+              <div><dt>Locaties</dt><dd id="camera-stat-locations">0</dd></div>
+              <div><dt>Met coördinaten</dt><dd id="camera-stat-coordinates">0</dd></div>
+            </dl>
+
+            <div class="camera-toolbar no-print">
+              <div class="camera-search-field">
+                <label for="camera-search">Zoeken in register</label>
+                <input id="camera-search" type="search" placeholder="Zoek op ID, naam, locatie, datum, tijd of coördinaat…" autocomplete="off">
+              </div>
+              <div class="camera-filter-field">
+                <label for="camera-status-filter">Status filteren</label>
+                <select id="camera-status-filter">
+                  <option value="all">Alle statussen</option>
+                  <option value="active">Actief</option>
+                  <option value="maintenance">In onderhoud</option>
+                  <option value="inactive">Inactief</option>
+                </select>
+              </div>
+              <p class="camera-table-hint"><span aria-hidden="true">↕</span> Klik op een kolomkop om te sorteren</p>
+            </div>
+
+            <div class="camera-table-frame">
+              <div class="camera-table-scroll" tabindex="0" aria-label="Horizontaal scrollbare cameraregistraties">
+                <table class="camera-table">
+                  <caption class="visually-hidden">Fictieve cameraregistraties met ID, naam, locatie, registratie- en verificatietijd, type, status, coördinaten en kijkrichting.</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-sort-cell="code"><button type="button" data-camera-sort="code">ID <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" data-sort-cell="name" aria-sort="ascending"><button type="button" data-camera-sort="name">Naam <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" data-sort-cell="location"><button type="button" data-camera-sort="location">Locatie <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" data-sort-cell="date"><button type="button" data-camera-sort="date">Geregistreerd <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" data-sort-cell="type"><button type="button" data-camera-sort="type">Type <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" data-sort-cell="status"><button type="button" data-camera-sort="status">Status <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col">Coördinaten</th>
+                      <th scope="col" data-sort-cell="direction"><button type="button" data-camera-sort="direction">Richting <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" data-sort-cell="lastVerifiedDate"><button type="button" data-camera-sort="lastVerifiedDate">Laatst gecontroleerd <span aria-hidden="true">↕</span></button></th>
+                      <th scope="col" class="camera-actions-heading">Acties</th>
+                    </tr>
+                  </thead>
+                  <tbody id="camera-table-body"></tbody>
+                </table>
+              </div>
+              <div class="camera-empty" id="camera-empty" hidden>
+                <span aria-hidden="true">⌕</span>
+                <h4>Geen registraties gevonden</h4>
+                <p>Pas je zoekterm of statusfilter aan, of voeg een camera toe.</p>
+                <button type="button" class="button ghost" id="camera-clear-search">Filters wissen</button>
+              </div>
+            </div>
+
+            <div class="camera-table-footer">
+              <p id="camera-results-count">0 registraties</p>
+              <p id="camera-storage-note">Wijzigingen worden lokaal in deze browser bewaard.</p>
+            </div>
+            <p class="camera-export-note">CSV-export bevat de volledige recordgegevens, inclusief bronvermelding en notities.</p>
+            <p class="visually-hidden" id="camera-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+        <p class="camera-demo-disclaimer">
+          Dit is een browserdemonstratie met fictieve voorbeeldgegevens. Namen, locaties,
+          tijden, statussen en coördinaten verwijzen niet naar echte camera's. Er zijn geen
+          livebeelden, externe camerafeeds of oorspronkelijke databronnen gekoppeld.
+        </p>
+      </section>
+
+      <section aria-labelledby="camera-crud-heading">
+        <h2 id="camera-crud-heading">Hoe de website werkte</h2>
+        <div class="camera-crud-grid">
+          <article><span>01</span><h3>Toevoegen</h3><p>Een nieuw camerarecord invoeren met naam, locatie, datum en geografische coördinaten.</p></article>
+          <article><span>02</span><h3>Bekijken</h3><p>Alle registraties in een tabel bekijken en gegevens terugvinden via het overzicht.</p></article>
+          <article><span>03</span><h3>Aanpassen</h3><p>Een bestaand record openen en de opgeslagen velden bijwerken wanneer gegevens veranderen.</p></article>
+          <article><span>04</span><h3>Verwijderen</h3><p>Een verouderde of onjuiste registratie uit het overzicht verwijderen.</p></article>
+        </div>
+        <p>
+          Je kunt records zoeken op alle velden, filteren op operationele status en sorteren
+          op kolommen. De CSV-export neemt de zichtbare gefilterde records mee. Het formulier
+          bevat ook een automatisch camera-ID, installatiedatum, tijdzone, adresomschrijving,
+          kijkrichting, laatste controletijd, beheerder, bronverwijzing en notities.
+          De demo gebruikt fictieve gegevens en browseropslag; ze is niet verbonden met
+          de oorspronkelijke website of een echte cameradatabase.
+        </p>
+      </section>
+
+      <aside class="camera-showcase-note" aria-labelledby="camera-note-heading">
+        <h2 id="camera-note-heading">Afbakening</h2>
+        <p>Het oorspronkelijke project was een gegevensbeheerwebsite. De term Camera tracker verwijst hier naar het beheren van cameraregistraties; het project analyseerde geen videobeelden en bestuurde geen camera's.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Terug naar de CV</a></p>
+      <p>Onderdeel van <a href="./">de CV-site</a>.</p>
+      <p ><a href="changelog.html">Changelog</a></p>
+    </footer>
+  </div>
+
+  <dialog class="camera-dialog" id="camera-dialog" aria-labelledby="camera-dialog-title">
+    <form class="camera-form" id="camera-form">
+      <div class="camera-dialog-heading">
+        <div><p class="camera-eyebrow">Cameraregistratie</p><h2 id="camera-dialog-title">Camera toevoegen</h2></div>
+        <button type="button" class="icon-button" id="camera-close" aria-label="Sluiten">×</button>
+      </div>
+      <input type="hidden" id="camera-id" name="id">
+      <div class="camera-form-grid">
+        <div class="camera-form-field"><label for="camera-code">Camera-ID</label><input id="camera-code" name="code" type="text" readonly aria-describedby="camera-code-help"></div>
+        <div class="camera-form-field"><label for="camera-name">Naam *</label><input id="camera-name" name="name" type="text" maxlength="80" required autocomplete="off" placeholder="Bijv. Stadsplein — overzicht"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-location">Locatie *</label><input id="camera-location" name="location" type="text" maxlength="100" required autocomplete="off" placeholder="Plaats, wijk of straat"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-address">Adres / positieomschrijving</label><input id="camera-address" name="address" type="text" maxlength="140" autocomplete="off" placeholder="Bijv. noordelijke ingang, paal 04"></div>
+        <div class="camera-form-field"><label for="camera-date">Registratiedatum *</label><input id="camera-date" name="date" type="date" required></div>
+        <div class="camera-form-field"><label for="camera-time">Registratietijd *</label><input id="camera-time" name="time" type="time" required></div>
+        <div class="camera-form-field"><label for="camera-timezone">Tijdzone *</label><select id="camera-timezone" name="timeZone" required><option value="Europe/Amsterdam">Europe/Amsterdam</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="Europe/Brussels">Europe/Brussels</option><option value="Europe/Berlin">Europe/Berlin</option></select></div>
+        <div class="camera-form-field"><label for="camera-install-date">Installatiedatum</label><input id="camera-install-date" name="installationDate" type="date"></div>
+        <div class="camera-form-field"><label for="camera-type">Cameratype *</label><select id="camera-type" name="type" required><option value="fixed">Vast</option><option value="dome">Dome</option><option value="ptz">PTZ / draaibaar</option><option value="bullet">Bullet</option><option value="panoramic">Panoramisch</option></select></div>
+        <div class="camera-form-field"><label for="camera-status">Status *</label><select id="camera-status" name="status" required><option value="active">Actief</option><option value="maintenance">In onderhoud</option><option value="inactive">Inactief</option></select></div>
+        <div class="camera-form-field"><label for="camera-latitude">Breedtegraad *</label><input id="camera-latitude" name="latitude" type="number" min="-90" max="90" step="any" required inputmode="decimal"></div>
+        <div class="camera-form-field"><label for="camera-longitude">Lengtegraad *</label><input id="camera-longitude" name="longitude" type="number" min="-180" max="180" step="any" required inputmode="decimal"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-direction">Kijkrichting / dekking</label><input id="camera-direction" name="direction" type="text" maxlength="100" placeholder="Bijv. noord-oost, ingang en voetpad"></div>
+        <div class="camera-form-field"><label for="camera-verified-date">Laatst gecontroleerd</label><input id="camera-verified-date" name="lastVerifiedDate" type="date"></div>
+        <div class="camera-form-field"><label for="camera-verified-time">Controletijd</label><input id="camera-verified-time" name="lastVerifiedTime" type="time"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-operator">Beheerder / organisatie</label><input id="camera-operator" name="operator" type="text" maxlength="100" placeholder="Bijv. fictieve gemeentelijke dienst"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-source">Bron / referentie</label><input id="camera-source" name="source" type="text" maxlength="140" placeholder="Bijv. voorbeeldregister, dossiernummer of bronnotitie"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-notes">Notities</label><textarea id="camera-notes" name="notes" rows="3" maxlength="300" placeholder="Aanvullende informatie over deze registratie…"></textarea></div>
+      </div>
+      <p class="camera-form-help" id="camera-code-help">Het camera-ID wordt automatisch gegenereerd. Gebruik alleen fictieve gegevens in deze demonstratie.</p>
+      <div class="camera-dialog-actions">
+        <button type="button" class="button ghost" id="camera-cancel">Annuleren</button>
+        <button type="submit" class="button primary" id="camera-save">Registratie opslaan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="camera.js?v=camera-tracker-3" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

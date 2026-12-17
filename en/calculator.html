@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python calculator — Marlon</title>
+  <meta name="description" content="Showcase of Marlon’s 2021 Python calculator, expanded with parentheses, operator precedence, memory and calculation history.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/calculator.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/calculator.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Python calculator — Marlon">
+  <meta property="og:description" content="Showcase of Marlon’s 2021 Python calculator, expanded with parentheses, operator precedence, memory and calculation history.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/calculator.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=python-demos-1">
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="../" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+          <nav class="lang-switch" aria-label="Taal / Language">
+            <ul role="list">
+              <li><a href="../calculator.html" lang="nl" hreflang="nl" >NL</a></li>
+              <li><a href="./calculator.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <h1>Python calculator</h1>
+      <p class="role">Python · 2021 · Arithmetic operations</p>
+    </header>
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="project-about">
+        <h2 id="project-about">About the project</h2>
+        <p>In 2021 I built a simple calculator in Python for addition, subtraction, multiplication and division. It was one of my first programming projects.</p>
+        <p>This expanded browser adaptation shows how the same idea can grow: expressions with parentheses, correct operator precedence, decimals, memory functions, keyboard input and a calculation history. These extra features belong to this showcase; they are not necessarily part of the original Python version.</p>
+      </section>
+      <section aria-labelledby="calculator-demo-heading">
+        <div class="python-demo-section-heading">
+          <div><p class="python-demo-eyebrow">PYTHON PROJECT · EXTENDED SHOWCASE</p><h2 id="calculator-demo-heading">Try the calculator</h2></div>
+          <span class="python-demo-badge">SAMPLE</span>
+        </div>
+        <div class="calc-layout" id="calc-app">
+          <section class="calc-device" aria-label="CALCULATOR" aria-describedby="calc-instructions">
+            <div class="calc-device-topbar">
+              <div class="calc-brand"><span class="calc-brand-mark" aria-hidden="true">∑</span><div><strong>CALCULATOR</strong><span>PY · 2021</span></div></div>
+              <div class="calc-memory-indicator" id="calc-memory-indicator" hidden><span aria-hidden="true">M</span> <b id="calc-memory-value">Empty</b></div>
+            </div>
+            <div class="calc-display" aria-label="Calculator display">
+              <p class="calc-display-label">Expression</p>
+              <output class="calc-expression" id="calc-expression">0</output>
+              <p class="calc-result-label">Result</p>
+              <output class="calc-result" id="calc-result" aria-live="polite">0</output>
+              <p class="calc-error" id="calc-error" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="calc-memory-keys" role="group" aria-label="Memory functions">
+              <button type="button" class="calc-memory-key" data-calc-action="memory-clear" aria-label="MC — Clear memory">MC</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-recall" aria-label="MR — Recall memory">MR</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-add" aria-label="M+ — Add to memory">M+</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-subtract" aria-label="M− — Subtract from memory">M−</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-store" aria-label="MS — Store in memory">MS</button>
+            </div>
+            <div class="calc-keypad" role="group" aria-label="Calculator keys">
+              <button type="button" class="calc-key calc-key-utility" data-calc-action="clear" aria-label="AC — Clear">AC</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-action="backspace" aria-label="DEL — Delete last character">DEL</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-value="(" aria-label="Open parenthesis">(</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-value=")" aria-label="Close parenthesis">)</button>
+              <button type="button" class="calc-key" data-calc-value="7">7</button>
+              <button type="button" class="calc-key" data-calc-value="8">8</button>
+              <button type="button" class="calc-key" data-calc-value="9">9</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="/" aria-label="÷">÷</button>
+              <button type="button" class="calc-key" data-calc-value="4">4</button>
+              <button type="button" class="calc-key" data-calc-value="5">5</button>
+              <button type="button" class="calc-key" data-calc-value="6">6</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="*" aria-label="×">×</button>
+              <button type="button" class="calc-key" data-calc-value="1">1</button>
+              <button type="button" class="calc-key" data-calc-value="2">2</button>
+              <button type="button" class="calc-key" data-calc-value="3">3</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="-" aria-label="−">−</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-action="answer" aria-label="Ans — Insert last answer">Ans</button>
+              <button type="button" class="calc-key" data-calc-value="0">0</button>
+              <button type="button" class="calc-key" data-calc-value="." aria-label=".">.</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="+" aria-label="+">+</button>
+              <button type="button" class="calc-key calc-key-equals" data-calc-action="calculate">= <span>Calculate</span></button>
+            </div>
+            <p class="calc-instructions" id="calc-instructions">Use 0–9, . or , and + − × ÷. Enter calculates, Backspace deletes the last character and Escape clears the expression.</p>
+          </section>
+          <aside class="calc-history-panel" aria-labelledby="calc-history-heading">
+            <div class="calc-history-heading"><div><p class="python-demo-eyebrow">RECENT ACTIVITY</p><h3 id="calc-history-heading">Calculation history</h3></div><button type="button" class="button ghost calc-history-clear" id="calc-history-clear">Clear history</button></div>
+            <ol class="calc-history-list" id="calc-history-list" aria-label="Previous calculations"><li class="calc-history-empty">Your calculations will appear here.</li></ol>
+            <p class="calc-history-note">Keyboard controls: <kbd>0–9</kbd> <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>( )</kbd> <kbd>Enter</kbd></p>
+          </aside>
+        </div>
+        <p class="python-demo-disclaimer">This is a standalone browser adaptation with illustrative functionality, not a recreation of the original Python source code.</p>
+      </section>
+      <section aria-labelledby="calculator-features-heading">
+        <h2 id="calculator-features-heading">What has been expanded?</h2>
+        <div class="python-feature-grid"><article class="python-feature-card"><h3>Operator precedence</h3><p>Multiplication and division are evaluated before addition and subtraction.</p></article>
+<article class="python-feature-card"><h3>Parentheses and decimals</h3><p>Group calculations and work with decimal numbers.</p></article>
+<article class="python-feature-card"><h3>Memory and answer</h3><p>Store a value, recall it or reuse the previous result.</p></article>
+<article class="python-feature-card"><h3>History</h3><p>Review earlier calculations and put an expression back into the display.</p></article></div>
+      </section>
+    </main>
+    <footer class="site-footer no-print"><p><a href="../" class="button ghost">← Back to CV</a></p><p>Part of the portfolio · Python learning project from 2021</p></footer>
+  </div>
+  <script src="../calculator.js?v=calculator-1" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

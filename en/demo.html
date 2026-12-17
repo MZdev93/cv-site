@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze robot — Marlon</title>
+  <meta name="description" content="Interactive demonstration of Marlon's LEGO maze robot project, with a browser-based maze generator and pathfinding algorithms.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/demo.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/demo.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/demo.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/demo.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maze robot — Marlon">
+  <meta property="og:description" content="Interactive demonstration of a LEGO robot navigating a maze.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/demo.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — interactive LEGO maze robot demo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=live-activity-1">
+  <noscript>
+    <style>#theme-toggle { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch to the other theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Language / Taal">
+            <ul role="list">
+              <li><a href="../demo.html" lang="nl" hreflang="nl">NL</a></li>
+              <li><a href="./demo.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <h1>Maze robot</h1>
+      <p class="role">Interactive demo — LEGO robot maze navigation</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="what">
+        <h2 id="what">What this is</h2>
+        <p>
+          In 2021 I built a LEGO robot that had to navigate a maze on its own.
+          The physical robot used sensor readings to make local movement
+          decisions and navigate through the maze.
+        </p>
+        <p>
+          The demo below is a browser-based JavaScript visualisation of those
+          navigation principles. A maze is randomly generated, after which a
+          wall-follower or breadth-first search (BFS) can find a route to the
+          exit. This simulation is not an exact reproduction of the Python
+          code or the physical robot.
+        </p>
+      </section>
+
+      <section aria-labelledby="demo">
+        <h2 id="demo">Try it</h2>
+
+        <figure
+          class="maze-figure"
+          tabindex="0"
+          aria-keyshortcuts="W A S D ArrowUp ArrowDown ArrowLeft ArrowRight F B N"
+          aria-label="Interactive maze. Focus this area to move with WASD or the arrow keys. Use F for wall-follower, B for shortest path and N for a new maze."
+          aria-describedby="maze-hint">
+          <svg id="maze"></svg>
+          <figcaption>
+            <span class="legend legend-start">Start</span>
+            <span class="legend legend-end">Goal</span>
+            <span class="legend legend-player">You</span>
+            <span class="legend legend-robot">Robot</span>
+            <span class="legend legend-path">Route</span>
+          </figcaption>
+        </figure>
+
+        <div class="maze-controls no-print">
+          <button type="button" class="button primary" id="solve-wall">Solve (wall-follower)</button>
+          <button type="button" class="button" id="solve-bfs">Solve (shortest path)</button>
+          <button type="button" class="button ghost" id="new-btn">New maze</button>
+          <label class="maze-speed" for="speed">
+            Speed
+            <select id="speed">
+              <option value="0.65">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.5">Fast</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="maze-pad no-print" role="group" aria-label="Move the player">
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="up" aria-label="Move up">↑</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="left" aria-label="Move left">←</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="right" aria-label="Move right">→</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="down" aria-label="Move down">↓</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+        </div>
+
+        <aside
+          class="maze-activity no-print"
+          id="maze-activity"
+          data-phase="idle"
+          aria-labelledby="maze-activity-title"
+          aria-live="off">
+          <div class="maze-activity-header">
+            <div>
+              <p class="maze-activity-eyebrow">Live activity</p>
+              <h3 id="maze-activity-title">Ready to start</h3>
+            </div>
+            <span class="maze-activity-status" id="maze-activity-status">Ready</span>
+          </div>
+          <p class="maze-activity-description" id="maze-activity-description">
+            Choose an algorithm to see how it explores the maze and reaches the exit.
+          </p>
+          <dl class="maze-activity-metrics">
+            <div>
+              <dt id="maze-activity-primary-label">Cells explored</dt>
+              <dd id="maze-activity-primary-value">—</dd>
+            </div>
+            <div>
+              <dt id="maze-activity-secondary-label">Route steps</dt>
+              <dd id="maze-activity-secondary-value">—</dd>
+            </div>
+          </dl>
+          <div class="maze-activity-progress" id="maze-activity-progress" data-visible="false">
+            <div class="maze-activity-progress-heading">
+              <span id="maze-progress-label">Progress</span>
+              <output id="maze-progress-value">0%</output>
+            </div>
+            <div
+              class="maze-progress-track"
+              id="maze-progress-track"
+              role="progressbar"
+              aria-labelledby="maze-progress-label"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="Waiting for an algorithm to start">
+              <span class="maze-progress-fill" id="maze-progress-fill"></span>
+            </div>
+            <p class="maze-activity-progress-note" id="maze-progress-note">Waiting for an algorithm to start.</p>
+          </div>
+        </aside>
+
+        <p class="maze-stats" id="maze-stats" aria-live="off"></p>
+        <p class="visually-hidden" id="maze-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="maze-hint no-print" id="maze-hint">
+          Focus the maze to move yourself:
+          <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or
+          <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>.
+          <kbd>F</kbd> wall-follower · <kbd>B</kbd> shortest path ·
+          <kbd>N</kbd> new maze.
+        </p>
+        <noscript>
+          <p>The interactive maze demo requires JavaScript. The project explanation remains available.</p>
+        </noscript>
+      </section>
+
+      <section aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <p>
+          The maze is generated using a depth-first backtracking algorithm.
+          The generator starts in the top-left cell and randomly selects an
+          unvisited neighbouring cell. When no unvisited neighbours remain,
+          it backtracks to the previous cell and continues. This produces a
+          perfect maze: every cell is reachable, and there is exactly one
+          route between any two cells.
+        </p>
+        <p>
+          The start cell has an entrance on its west side and the goal cell
+          has an exit on its east side. The wall-follower starts at the entrance,
+          facing east, and prioritises turning right, then going straight,
+          then left, and finally turning around. In this loop-free maze, the
+          right-hand rule can reach the exit.
+        </p>
+        <p>
+          The <strong>Shortest path</strong> button uses breadth-first search
+          (BFS). This algorithm explores reachable cells layer by layer and
+          finds a route with the fewest steps in an unweighted maze. In this
+          browser demo, BFS knows the complete maze from the start. A physical
+          robot in an unknown environment would first need to discover and
+          store passages before it could calculate a complete route.
+        </p>
+        <p>
+          The dark marker is your position. The coloured marker is the robot
+          running the selected algorithm. You can move independently while
+          the robot is idle; manual movement is paused during an automated
+          run. The green marker appears when you reach the goal yourself.
+        </p>
+        <p>
+          A simple wall-follower is not suitable for every maze. In mazes with
+          loops, it can enter a cycle and miss the exit. This demo therefore
+          uses a perfect maze with an explicit entrance and exit.
+        </p>
+        <p>
+          The JavaScript source code for the browser demo is available on
+          <a href="https://github.com/MZdev93/cv-site/blob/main/demo.js">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Back to CV</a></p>
+      <p>Part of <a href="./">the CV site</a>.</p>
+    </footer>
+  </div>
+
+  <script src="../demo.js?v=live-activity-1" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

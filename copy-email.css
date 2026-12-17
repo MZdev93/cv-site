@@ -1,0 +1,61 @@
+/* Compact copy control beside the email address. */
+
+.contact-email-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.contact-email-row > a {
+  min-width: 0;
+}
+
+.copy-email-button {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.copy-email-button[hidden] {
+  display: none;
+}
+
+.copy-email-button:hover {
+  border-color: var(--fg);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.copy-email-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (forced-colors: active) {
+  .copy-email-button {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .copy-email-button:hover {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

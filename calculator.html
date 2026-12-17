@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python-calculator — Marlon</title>
+  <meta name="description" content="Showcase van Marlon’s Python-calculator uit 2021, uitgebreid met haakjes, rekenvolgorde, geheugen en berekeningengeschiedenis.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/calculator.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/calculator.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Python-calculator — Marlon">
+  <meta property="og:description" content="Showcase van Marlon’s Python-calculator uit 2021, uitgebreid met haakjes, rekenvolgorde, geheugen en berekeningengeschiedenis.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/calculator.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=python-demos-1">
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar inhoud</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Terug naar de CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Thema wisselen"><span aria-hidden="true">◐</span></button>
+          <nav class="lang-switch" aria-label="Taal / Language">
+            <ul role="list">
+              <li><a href="./calculator.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+              <li><a href="en/calculator.html" lang="en" hreflang="en" >EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <h1>Python-calculator</h1>
+      <p class="role">Python · 2021 · Rekenkundige basisbewerkingen</p>
+    </header>
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="project-about">
+        <h2 id="project-about">Over het project</h2>
+        <p>In 2021 maakte ik in Python een eenvoudige calculator voor optellen, aftrekken, vermenigvuldigen en delen. Het was een van mijn eerste programmeerprojecten.</p>
+        <p>Deze uitgebreidere browseradaptatie laat zien hoe hetzelfde idee kan doorgroeien: expressies met haakjes, correcte rekenvolgorde, decimalen, geheugenfuncties, toetsenbordinvoer en een berekeningengeschiedenis. Die extra functies horen bij deze showcase en zijn niet automatisch onderdeel van de oorspronkelijke Python-versie.</p>
+      </section>
+      <section aria-labelledby="calculator-demo-heading">
+        <div class="python-demo-section-heading">
+          <div><p class="python-demo-eyebrow">PYTHON PROJECT · UITGEBREIDE SHOWCASE</p><h2 id="calculator-demo-heading">Probeer de calculator</h2></div>
+          <span class="python-demo-badge">VOORBEELD</span>
+        </div>
+        <div class="calc-layout" id="calc-app">
+          <section class="calc-device" aria-label="REKENMACHINE" aria-describedby="calc-instructions">
+            <div class="calc-device-topbar">
+              <div class="calc-brand"><span class="calc-brand-mark" aria-hidden="true">∑</span><div><strong>REKENMACHINE</strong><span>PY · 2021</span></div></div>
+              <div class="calc-memory-indicator" id="calc-memory-indicator" hidden><span aria-hidden="true">M</span> <b id="calc-memory-value">Leeg</b></div>
+            </div>
+            <div class="calc-display" aria-label="Calculatorweergave">
+              <p class="calc-display-label">Expressie</p>
+              <output class="calc-expression" id="calc-expression">0</output>
+              <p class="calc-result-label">Resultaat</p>
+              <output class="calc-result" id="calc-result" aria-live="polite">0</output>
+              <p class="calc-error" id="calc-error" role="status" aria-live="polite" aria-atomic="true"></p>
+            </div>
+            <div class="calc-memory-keys" role="group" aria-label="Geheugenfuncties">
+              <button type="button" class="calc-memory-key" data-calc-action="memory-clear" aria-label="MC — Geheugen wissen">MC</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-recall" aria-label="MR — Geheugen ophalen">MR</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-add" aria-label="M+ — Optellen bij geheugen">M+</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-subtract" aria-label="M− — Aftrekken van geheugen">M−</button>
+              <button type="button" class="calc-memory-key" data-calc-action="memory-store" aria-label="MS — Opslaan in geheugen">MS</button>
+            </div>
+            <div class="calc-keypad" role="group" aria-label="Rekenmachineknoppen">
+              <button type="button" class="calc-key calc-key-utility" data-calc-action="clear" aria-label="AC — Wissen">AC</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-action="backspace" aria-label="DEL — Laatste teken wissen">DEL</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-value="(" aria-label="Open haakje">(</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-value=")" aria-label="Sluit haakje">)</button>
+              <button type="button" class="calc-key" data-calc-value="7">7</button>
+              <button type="button" class="calc-key" data-calc-value="8">8</button>
+              <button type="button" class="calc-key" data-calc-value="9">9</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="/" aria-label="÷">÷</button>
+              <button type="button" class="calc-key" data-calc-value="4">4</button>
+              <button type="button" class="calc-key" data-calc-value="5">5</button>
+              <button type="button" class="calc-key" data-calc-value="6">6</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="*" aria-label="×">×</button>
+              <button type="button" class="calc-key" data-calc-value="1">1</button>
+              <button type="button" class="calc-key" data-calc-value="2">2</button>
+              <button type="button" class="calc-key" data-calc-value="3">3</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="-" aria-label="−">−</button>
+              <button type="button" class="calc-key calc-key-utility" data-calc-action="answer" aria-label="Ans — Laatste antwoord invoegen">Ans</button>
+              <button type="button" class="calc-key" data-calc-value="0">0</button>
+              <button type="button" class="calc-key" data-calc-value="." aria-label=",">,</button>
+              <button type="button" class="calc-key calc-key-operator" data-calc-value="+" aria-label="+">+</button>
+              <button type="button" class="calc-key calc-key-equals" data-calc-action="calculate">= <span>Berekenen</span></button>
+            </div>
+            <p class="calc-instructions" id="calc-instructions">Gebruik 0–9, . of , en + − × ÷. Enter berekent, Backspace wist het laatste teken en Escape wist de invoer.</p>
+          </section>
+          <aside class="calc-history-panel" aria-labelledby="calc-history-heading">
+            <div class="calc-history-heading"><div><p class="python-demo-eyebrow">RECENT ACTIVITY</p><h3 id="calc-history-heading">Berekeningengeschiedenis</h3></div><button type="button" class="button ghost calc-history-clear" id="calc-history-clear">Geschiedenis wissen</button></div>
+            <ol class="calc-history-list" id="calc-history-list" aria-label="Eerdere berekeningen"><li class="calc-history-empty">Je berekeningen verschijnen hier.</li></ol>
+            <p class="calc-history-note">Toetsenbordbediening: <kbd>0–9</kbd> <kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>( )</kbd> <kbd>Enter</kbd></p>
+          </aside>
+        </div>
+        <p class="python-demo-disclaimer">Dit is een zelfstandige browseradaptatie met voorbeeldfunctionaliteit, geen heruitvoering van de oorspronkelijke Python-code.</p>
+      </section>
+      <section aria-labelledby="calculator-features-heading">
+        <h2 id="calculator-features-heading">Wat is uitgebreid?</h2>
+        <div class="python-feature-grid"><article class="python-feature-card"><h3>Rekenvolgorde</h3><p>Vermenigvuldigen en delen worden vóór optellen en aftrekken verwerkt.</p></article>
+<article class="python-feature-card"><h3>Haakjes en decimalen</h3><p>Groepeer berekeningen en werk met decimale getallen.</p></article>
+<article class="python-feature-card"><h3>Geheugen en antwoord</h3><p>Bewaar een waarde, haal die terug of gebruik het vorige resultaat.</p></article>
+<article class="python-feature-card"><h3>Geschiedenis</h3><p>Bekijk eerdere berekeningen en plaats een expressie terug in het invoerveld.</p></article></div>
+      </section>
+    </main>
+    <footer class="site-footer no-print"><p><a href="./" class="button ghost">← Terug naar de CV</a></p><p>Onderdeel van het portfolio · Python-oefenproject uit 2021</p></footer>
+  </div>
+  <script src="calculator.js?v=calculator-1" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

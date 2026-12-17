@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog — Marlon</title>
+  <meta name="description" content="Versiegeschiedenis en release-notities van de CV- en projectwebsite van Marlon.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/changelog.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/changelog.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/changelog.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/changelog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Changelog — Marlon">
+  <meta property="og:description" content="Versiegeschiedenis en release-notities van de CV-website.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/changelog.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="/cv-site/apple-touch-icon.png">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="changelog.css">
+  <noscript><style>.actions-row { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar inhoud</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Terug naar de CV</a>
+        <div class="actions-row">
+          <button type="button" class="button" data-cmdk-open aria-keyshortcuts="Meta+K Control+K">
+            Zoeken <kbd>Ctrl K</kbd>
+          </button>
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Thema wisselen">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </div>
+        <nav class="lang-switch" aria-label="Taal / Language">
+          <ul role="list">
+            <li><a href="changelog.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+            <li><a href="en/changelog.html" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="eyebrow no-print">CV-site · release notes</p>
+      <h1>Changelog</h1>
+      <p class="role">Versiegeschiedenis en wijzigingen per release</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="current-version">
+        <h2 id="current-version"><span class="num" aria-hidden="true">01</span>Huidige versie</h2>
+        <article class="release-card" aria-labelledby="release-100">
+          <div class="release-aside">
+            <p class="release-version">v1.0.0</p>
+            <time class="release-date" datetime="2026-12-17">17 december 2026</time>
+            <p class="release-kind">Eerste geregistreerde release</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-100">Start van formeel versiebeheer</h3>
+            <p class="release-intro">
+              Dit is de eerste formeel bijgehouden baseline van de website. Eerdere
+              ontwikkeling is samengevat in deze release; nieuwe wijzigingen krijgen
+              vanaf nu een eigen versienummer en datum.
+            </p>
+
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Een Nederlandstalige en Engelstalige CV-website met een downloadbare CV-pdf.</li>
+                <li>Projectdemo's en showcases voor de LEGO-doolhofrobot, quiz-app, Collectors-app, Party Planner, Camera Tracker, Python-calculator en Galgje.</li>
+                <li>Een productshowcase voor de presentatietrainer, met uitleg over de functies zonder live camera- of microfoontoegang te simuleren.</li>
+                <li>Een themaschakelaar, toetsenbordgestuurde command palette en responsive pagina-indeling.</li>
+                <li>Een openbare changelog en een vaste versieconventie voor toekomstige releases.</li>
+              </ul>
+            </div>
+
+            <div class="release-group">
+              <h4>Verbeterd</h4>
+              <ul>
+                <li>Toegankelijkheid, toetsenbordbediening en ondersteuning voor voorkeuren rond verminderde beweging.</li>
+                <li>De test- en kwaliteitscontroles voor pagina's, demo's, links en PDF-uitvoer.</li>
+                <li>De projectpresentaties, met uitleg, interactie en duidelijke afbakening tussen originele projecten en browserdemo's.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="previous-releases">
+        <h2 id="previous-releases"><span class="num" aria-hidden="true">02</span>Eerdere releases</h2>
+        <p class="release-history-intro">Deze eerdere versies zijn achteraf samengevat op basis van de beschikbare projectgeschiedenis. De exacte publicatiedata zijn niet voor alle versies bewaard gebleven en worden daarom niet ingevuld.</p>
+
+        <article class="release-card" aria-labelledby="release-080">
+          <div class="release-aside">
+            <p class="release-version">v0.8.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Interactieve demo's</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-080">Doolhof-demo en speelbare projectpresentaties</h3>
+            <p class="release-intro">
+              Projecten worden niet alleen beschreven maar ook getoond: een doolhof-demo laat de muurvolger en BFS naast elkaar zien, met zichtbare voortgang en uitleg per stap.
+            </p>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Doolhof-demo met twee algoritmes: muurvolger (rechterhand-regel, wat de LEGO-robot deed) en breadth-first search (kortste pad).</li>
+                <li>Snelheidsregeling, statistieken (stappen, unieke cellen, verkende cellen) en zichtbare verkenning tijdens het zoeken.</li>
+                <li>Speelbare variant met WASD en pijltjestoetsen; speler en robot lopen samen het pad.</li>
+                <li>Verklarende sectie waarin de algoritmes en het verschil ertussen worden uitgelegd.</li>
+              </ul>
+            </div>
+            <div class="release-group">
+              <h4>Verbeterd</h4>
+              <ul>
+                <li>Robotmarkering duidelijker onderscheiden van de route en het doel.</li>
+                <li>Padanimatie op leesbaar tempo, met de padlijn eerst volledig zichtbaar.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-070">
+          <div class="release-aside">
+            <p class="release-version">v0.7.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Toegankelijkheid en afwerking</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-070">Toegankelijkheidsfixes en detailafwerking</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Pagina-laadchoreografie: rail en secties komen na elkaar binnen.</li>
+                <li>Beschikbaarheidsindicator met pulserende stip.</li>
+                <li>Drop cap op het eerste woord van de inleiding.</li>
+                <li>Hover-feedback op sectienummers.</li>
+              </ul>
+            </div>
+            <div class="release-group">
+              <h4>Verbeterd</h4>
+              <ul>
+                <li><code>role="list"</code> op lijsten waarvan de CSS de markers verwijdert (Safari-list-semantiek).</li>
+                <li><code>aria-label</code> op de palette-input.</li>
+                <li><code>tabindex="-1"</code> op <code>main</code>, zodat de skip-link echt focus verplaatst.</li>
+                <li><code>og:image:alt</code> toegevoegd aan alle pagina's.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-060">
+          <div class="release-aside">
+            <p class="release-version">v0.6.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Kwaliteitscontroles</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-060">CI en geautomatiseerde tests</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>GitHub Actions-workflow: HTML-validatie (<code>html-validate</code>), CSS-lint (Stylelint), JavaScript-lint (ESLint flat config), Lighthouse-budget en asserties, linkcheck (<code>lychee</code>), PDF-paginacontrole.</li>
+                <li>Playwright-browsertests over vier projecten: Chromium, Firefox, WebKit en mobiel.</li>
+                <li>axe-core-accessibilitytests over alle pagina's.</li>
+                <li>Visuele regressietests met vaste baselines voor begin- en eindstaat.</li>
+                <li>Pariteitstests die controleren of NL en EN dezelfde structuur hebben.</li>
+                <li>Dependabot voor npm en GitHub Actions.</li>
+              </ul>
+            </div>
+            <div class="release-group">
+              <h4>Verbeterd</h4>
+              <ul>
+                <li>ESLint gemigreerd van <code>.eslintrc.json</code> naar <code>eslint.config.mjs</code>.</li>
+                <li>PDF-tekstcontrole in CI, zodat de PDF niet stil veroudert.</li>
+                <li>Testomgeving op Node 26 LTS vastgezet via <code>.nvmrc</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-050">
+          <div class="release-aside">
+            <p class="release-version">v0.5.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Site-infrastructuur</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-050">404, sitemap, deelafbeelding en icoon</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>404-pagina met absolute paden onder <code>/cv-site/</code>.</li>
+                <li><code>robots.txt</code> en <code>sitemap.xml</code> met alle taalversies.</li>
+                <li>Open Graph-afbeelding (<code>og.png</code>) en Apple touch icon, gegenereerd uit dezelfde stijl als de site.</li>
+                <li>Deploy-check-workflow die na publicatie de live URL's controleert.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-040">
+          <div class="release-aside">
+            <p class="release-version">v0.4.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Tweetalig</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-040">Engelse versie en taalwissel</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Engelse versie van de CV en het colofon onder <code>/en/</code>.</li>
+                <li>Taalwissel in de zijbalk en in de paginakop, met <code>aria-current="page"</code>.</li>
+                <li><code>hreflang</code>-alternates en <code>x-default</code> op alle pagina's.</li>
+                <li>Language-aware labels in de command palette.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-030">
+          <div class="release-aside">
+            <p class="release-version">v0.3.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Ontwerpdocumentatie</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-030">Colofon</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Colofon-pagina met de ontwerp- en engineeringkeuzes per onderdeel.</li>
+                <li>Architectuurdiagram van bron tot publicatie.</li>
+                <li>Sectie "Bewust weggelaten" met de onderbouwing per weglating.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-020">
+          <div class="release-aside">
+            <p class="release-version">v0.2.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Redactionele herziening</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-020">Nieuwe layout en designsysteem</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Redactionele layout: sticky zijbalk naast een inhoudskolom.</li>
+                <li>Fraunces en Inter als zelf-gehoste variabele lettertypen.</li>
+                <li>Warm <code>oklch()</code>-palet met <code>light-dark()</code> en eigen tokens.</li>
+                <li>Command palette (Ctrl+K) op een native <code>&lt;dialog&gt;</code>.</li>
+                <li>Themawissel met View Transitions (cirkelvormige reveal).</li>
+                <li>Toast voor het kopiëren van het e-mailadres.</li>
+                <li>Printstylesheet in een eigen cascade layer.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release-card" aria-labelledby="release-010">
+          <div class="release-aside">
+            <p class="release-version">v0.1.0</p>
+            <p class="release-date">Datum niet geregistreerd</p>
+            <p class="release-kind">Eerste versie</p>
+          </div>
+          <div class="release-body">
+            <h3 id="release-010">Eerste CV-pagina</h3>
+            <div class="release-group">
+              <h4>Toegevoegd</h4>
+              <ul>
+                <li>Eerste Nederlandstalige CV-pagina met donker thema.</li>
+                <li>Printstylesheet en een downloadbare PDF.</li>
+                <li>Eerste themawissel via <code>localStorage</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="unreleased">
+        <h2 id="unreleased"><span class="num" aria-hidden="true">03</span>In ontwikkeling</h2>
+        <p>Er zijn nog geen wijzigingen geregistreerd voor een volgende release. Nieuwe aanpassingen worden hier verzameld voordat ze een definitief versienummer krijgen.</p>
+      </section>
+
+      <section aria-labelledby="version-policy">
+        <h2 id="version-policy"><span class="num" aria-hidden="true">04</span>Hoe versienummers werken</h2>
+        <p>De website gebruikt Semantic Versioning: <code>MAJOR.MINOR.PATCH</code>.</p>
+        <dl class="version-rules">
+          <dt>MAJOR</dt>
+          <dd>Een grote herstructurering of wijziging die bestaande URL's of verwachtingen doorbreekt.</dd>
+          <dt>MINOR</dt>
+          <dd>Nieuwe functionaliteit, pagina's of projectdemo's die compatibel blijven met de bestaande site.</dd>
+          <dt>PATCH</dt>
+          <dd>Bugfixes, kleine visuele verbeteringen, toegankelijkheidsverbeteringen en onderhoud.</dd>
+        </dl>
+        <p class="version-source">
+          De actuele versie staat in <code>VERSION</code>. Het technische wijzigingslogboek staat in
+          <code>CHANGELOG.md</code>; de code en commitgeschiedenis zijn beschikbaar op
+          <a href="https://github.com/MZdev93/cv-site">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <a href="./" class="button ghost">← Terug naar de CV</a>
+      <p>Versie · Laatst bijgewerkt <time datetime="2026-12-17">17 december 2026</time>.</p>
+    </footer>
+  </div>
+
+  <!-- [html-validate-disable prefer-native-element] -->
+  <dialog class="cmdk" id="cmdk" aria-label="Snelnavigatie">
+    <input type="search" role="combobox" aria-expanded="false"
+           aria-controls="cmdk-list" aria-autocomplete="list"
+           aria-label="Zoek op deze pagina" placeholder="Ga naar…" autocomplete="off">
+    <ul id="cmdk-list" role="listbox" aria-label="Opdrachten"></ul>
+    <p id="cmdk-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  </dialog>
+  <!-- [html-validate-enable prefer-native-element] -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="main.js" defer></script>
+</body>
+</html>

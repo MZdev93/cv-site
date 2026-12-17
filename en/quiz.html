@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz app — Marlon</title>
+  <meta name="description" content="Marlon's interactive quiz demo: eight software-development questions with instant feedback and a final score.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/quiz.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/quiz.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/quiz.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/quiz.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quiz app — Marlon">
+  <meta property="og:description" content="Try a short interactive quiz about software development.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/quiz.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — interactive quiz demo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=quiz-demo-1">
+  <noscript>
+    <style>#theme-toggle { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Toggle theme">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Language / Taal">
+            <ul role="list">
+              <li><a href="../quiz.html" lang="nl" hreflang="nl">NL</a></li>
+              <li><a href="./quiz.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <h1>Quiz app</h1>
+      <p class="role">Interactive demo — questions, answers and scoring</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="about-project">
+        <h2 id="about-project">About the project</h2>
+        <p>
+          In 2022 I built a quiz app in C# and SQL. The application focused on
+          creating and playing quizzes, with questions and scores stored in a
+          database.
+        </p>
+        <p>
+          Below is a separate browser demo of the playing experience. Answer
+          questions about software development, get instant feedback and see
+          your score at the end. This demonstration uses a built-in question
+          set and does not connect to the original SQL database.
+        </p>
+      </section>
+
+      <section aria-labelledby="try-the-quiz">
+        <h2 id="try-the-quiz">Try the quiz</h2>
+        <p class="quiz-section-intro">
+          Eight questions, four options per question. There is no time limit;
+          take your time and read the feedback.
+        </p>
+
+        <div class="quiz-app" id="quiz-app">
+          <div class="quiz-intro" id="quiz-intro">
+            <div class="quiz-intro-copy">
+              <p class="quiz-eyebrow">Quick knowledge check</p>
+              <h3>How sharp is your software knowledge?</h3>
+              <p>
+                From SQL and C# to testing and version control. Answer the
+                questions and see which topics you already know well.
+              </p>
+              <button type="button" class="button primary" id="quiz-start">
+                Start quiz <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <dl class="quiz-facts">
+              <div>
+                <dt>Questions</dt>
+                <dd>08</dd>
+              </div>
+              <div>
+                <dt>Per question</dt>
+                <dd>4 options</dd>
+              </div>
+              <div>
+                <dt>Time</dt>
+                <dd>No limit</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="quiz-game" id="quiz-game" hidden>
+            <div class="quiz-topline">
+              <div>
+                <p class="quiz-eyebrow">Software development</p>
+                <p class="quiz-counter" id="quiz-counter">Question 1 of 8</p>
+              </div>
+              <p class="quiz-score"><span>Score</span> <strong id="quiz-score">0</strong><span> / 8</span></p>
+            </div>
+
+            <div
+              class="quiz-progress-track"
+              id="quiz-progress-track"
+              role="progressbar"
+              aria-label="Quiz progress"
+              aria-valuemin="0"
+              aria-valuemax="8"
+              aria-valuenow="0"
+              aria-valuetext="Not started">
+              <span class="quiz-progress-fill" id="quiz-progress-fill"></span>
+            </div>
+
+            <div class="quiz-question-area">
+              <p class="quiz-topic" id="quiz-topic">SQL</p>
+              <h3 class="quiz-question" id="quiz-question" tabindex="-1">What does an INNER JOIN do?</h3>
+              <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            </div>
+
+            <div class="quiz-feedback" id="quiz-feedback" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden>
+              <p class="quiz-feedback-title" id="quiz-feedback-title"></p>
+              <p id="quiz-feedback-copy"></p>
+            </div>
+
+            <div class="quiz-navigation">
+              <p id="quiz-navigation-hint">Choose the best answer.</p>
+              <button type="button" class="button primary" id="quiz-next" disabled>
+                Next question <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <div class="quiz-result-mark" aria-hidden="true">✓</div>
+            <p class="quiz-eyebrow">Quiz completed</p>
+            <h3 id="quiz-result-title" tabindex="-1">Well done</h3>
+            <p id="quiz-result-copy"></p>
+            <div class="quiz-result-score">
+              <strong id="quiz-final-score">0 / 8</strong>
+              <span id="quiz-final-percent">0%</span>
+            </div>
+            <div class="quiz-review-wrap" id="quiz-review-wrap" hidden>
+              <h4>Worth another look</h4>
+              <ul class="quiz-review" id="quiz-review"></ul>
+            </div>
+            <button type="button" class="button primary" id="quiz-restart">
+              Play again <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="quiz-footnote">
+          Questions appear in a different order each time. Your score is kept
+          only during this session and is not sent to a server.
+        </p>
+        <noscript>
+          <p>The interactive quiz requires JavaScript. The project description above remains available.</p>
+        </noscript>
+      </section>
+
+      <section aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How the demo works</h2>
+        <p>
+          The quiz uses a fixed set of example questions in JavaScript. At the
+          start, both the questions and answer options are shuffled. After a
+          choice is made, the answers are locked, a short explanation appears
+          and progress is updated.
+        </p>
+        <p>
+          At the end, you see your total score and, where needed, the topics to
+          revisit. The demo runs entirely in the browser and uses no account,
+          server or external library.
+        </p>
+        <p>
+          The source code for this browser demo is available on
+          <a href="https://github.com/MZdev93/cv-site/blob/main/quiz.js">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Back to CV</a></p>
+      <p>Part of <a href="./">the CV site</a>.</p>
+      <p ><a href="changelog.html">Changelog</a></p>
+    </footer>
+  </div>
+
+  <script src="../quiz.js?v=quiz-demo-1" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

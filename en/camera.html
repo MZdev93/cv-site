@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera tracker — Marlon</title>
+  <meta name="description" content="A showcase of Marlon's Camera tracker: a spreadsheet-style website for managing public-camera records.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/camera.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/camera.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/camera.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/camera.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Camera tracker — Marlon">
+  <meta property="og:description" content="A spreadsheet-style management website for public-camera records.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/camera.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — Camera tracker project showcase">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../styles.css?v=camera-tracker-3">
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Switch colour theme"><span aria-hidden="true">◐</span></button>
+          <nav class="lang-switch" aria-label="Language / Taal">
+            <ul role="list">
+              <li><a href="../camera.html" lang="nl" hreflang="nl">NL</a></li>
+              <li><a href="./camera.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <h1>Camera tracker</h1>
+      <p class="role">Project demo — manage public-camera records</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="camera-about-heading">
+        <h2 id="camera-about-heading">About the project</h2>
+        <p>
+          The Camera tracker was a simple website for recording and managing information
+          about public cameras. Its interface worked much like a spreadsheet: a clear table
+          with fields such as name, location, date and geographic coordinates.
+        </p>
+        <p>
+          The main functionality was CRUD: adding, viewing, editing and deleting records.
+          This expanded showcase also demonstrates how a register can capture registration
+          and verification timestamps, time zones, camera type, status, viewing direction,
+          operator and source notes. Those extra fields illustrate a possible data model; they
+          are not a claim that every field existed in the original version. The project managed
+          camera information, not live camera footage.
+        </p>
+      </section>
+
+      <section aria-labelledby="camera-demo-heading">
+        <div class="camera-section-heading">
+          <div><p class="camera-eyebrow">Illustrative browser adaptation</p><h2 id="camera-demo-heading">Camera register</h2></div>
+          <p>A spreadsheet-style way to keep records organised.</p>
+        </div>
+
+        <div class="camera-app" id="camera-app">
+          <noscript><p class="camera-noscript">Enable JavaScript to use the interactive table.</p></noscript>
+          <div class="camera-app-topbar">
+            <div class="camera-app-brand"><span class="camera-app-mark" aria-hidden="true">◫</span><div><strong>CAMERA REGISTER</strong><span>DATA MANAGEMENT</span></div></div>
+            <span class="camera-demo-chip">SAMPLE DATA</span>
+          </div>
+
+          <div class="camera-app-content">
+            <div class="camera-app-heading">
+              <div><p class="camera-eyebrow">Record overview</p><h3>Public cameras</h3><p>Manage records, timestamps, locations and technical details.</p></div>
+              <div class="camera-heading-actions no-print">
+                <button type="button" class="button ghost" id="camera-reset">Reset sample</button>
+                <button type="button" class="button ghost" id="camera-export">Export CSV</button>
+                <button type="button" class="button primary" id="camera-add">+ Add camera</button>
+              </div>
+            </div>
+
+            <dl class="camera-stats">
+              <div><dt>Records</dt><dd id="camera-stat-total">0</dd></div>
+              <div><dt>Active</dt><dd id="camera-stat-active">0</dd></div>
+              <div><dt>Locations</dt><dd id="camera-stat-locations">0</dd></div>
+              <div><dt>With coordinates</dt><dd id="camera-stat-coordinates">0</dd></div>
+            </dl>
+
+            <div class="camera-toolbar no-print">
+              <div class="camera-search-field"><label for="camera-search">Search register</label><input id="camera-search" type="search" placeholder="Search ID, name, location, date, time or coordinate…" autocomplete="off"></div>
+              <div class="camera-filter-field"><label for="camera-status-filter">Filter status</label><select id="camera-status-filter"><option value="all">All statuses</option><option value="active">Active</option><option value="maintenance">Maintenance</option><option value="inactive">Inactive</option></select></div>
+              <p class="camera-table-hint"><span aria-hidden="true">↕</span> Select a column heading to sort</p>
+            </div>
+
+            <div class="camera-table-frame">
+              <div class="camera-table-scroll" tabindex="0" aria-label="Horizontally scrollable camera records">
+                <table class="camera-table">
+                  <caption class="visually-hidden">Fictional camera records with ID, name, location, registration and verification times, type, status, coordinates and direction.</caption>
+                  <thead><tr>
+                    <th scope="col" data-sort-cell="code"><button type="button" data-camera-sort="code">ID <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-sort-cell="name" aria-sort="ascending"><button type="button" data-camera-sort="name">Name <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-sort-cell="location"><button type="button" data-camera-sort="location">Location <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-sort-cell="date"><button type="button" data-camera-sort="date">Registered <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-sort-cell="type"><button type="button" data-camera-sort="type">Type <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-sort-cell="status"><button type="button" data-camera-sort="status">Status <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col">Coordinates</th>
+                    <th scope="col" data-sort-cell="direction"><button type="button" data-camera-sort="direction">Direction <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" data-sort-cell="lastVerifiedDate"><button type="button" data-camera-sort="lastVerifiedDate">Last verified <span aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="camera-actions-heading">Actions</th>
+                  </tr></thead>
+                  <tbody id="camera-table-body"></tbody>
+                </table>
+              </div>
+              <div class="camera-empty" id="camera-empty" hidden>
+                <span aria-hidden="true">⌕</span><h4>No records found</h4><p>Adjust your search or status filter, or add a camera.</p>
+                <button type="button" class="button ghost" id="camera-clear-search">Clear filters</button>
+              </div>
+            </div>
+
+            <div class="camera-table-footer"><p id="camera-results-count">0 records</p><p id="camera-storage-note">Changes are stored locally in this browser.</p></div>
+            <p class="camera-export-note">CSV export includes the complete records, including source references and notes.</p>
+            <p class="visually-hidden" id="camera-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+        <p class="camera-demo-disclaimer">This is a browser demonstration with fictional sample data. Names, locations, times, statuses and coordinates do not refer to real cameras. No live footage, external camera feeds or original data sources are connected.</p>
+      </section>
+
+      <section aria-labelledby="camera-crud-heading">
+        <h2 id="camera-crud-heading">How the website worked</h2>
+        <div class="camera-crud-grid">
+          <article><span>01</span><h3>Create</h3><p>Enter a new camera record with its name, location, date and geographic coordinates.</p></article>
+          <article><span>02</span><h3>Read</h3><p>View all records in a table and find information in the overview.</p></article>
+          <article><span>03</span><h3>Update</h3><p>Open an existing record and update its saved fields when information changes.</p></article>
+          <article><span>04</span><h3>Delete</h3><p>Remove an outdated or incorrect record from the overview.</p></article>
+        </div>
+        <p>
+          You can search across every field, filter by operational status and sort columns.
+          CSV export includes the currently visible filtered records. The form also includes
+          an automatically generated camera ID, installation date, time zone, address detail,
+          viewing direction, last verification time, operator, source reference and notes.
+          The demo uses fictional data and browser storage; it is not connected to the original
+          website or a real camera database.
+        </p>
+      </section>
+
+      <aside class="camera-showcase-note" aria-labelledby="camera-note-heading">
+        <h2 id="camera-note-heading">Project scope</h2>
+        <p>The original project was a data-management website. The name Camera tracker refers to managing camera records; the project did not analyse video footage or control cameras.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer no-print"><p><a href="./" class="button ghost">← Back to CV</a></p><p>Part of <a href="./">the CV site</a>.</p>      <p ><a href="changelog.html">Changelog</a></p>
+</footer>
+  </div>
+
+  <dialog class="camera-dialog" id="camera-dialog" aria-labelledby="camera-dialog-title">
+    <form class="camera-form" id="camera-form">
+      <div class="camera-dialog-heading"><div><p class="camera-eyebrow">Camera record</p><h2 id="camera-dialog-title">Add camera</h2></div><button type="button" class="icon-button" id="camera-close" aria-label="Close">×</button></div>
+      <input type="hidden" id="camera-id" name="id">
+      <div class="camera-form-grid">
+        <div class="camera-form-field"><label for="camera-code">Camera ID</label><input id="camera-code" name="code" type="text" readonly aria-describedby="camera-code-help"></div>
+        <div class="camera-form-field"><label for="camera-name">Name *</label><input id="camera-name" name="name" type="text" maxlength="80" required autocomplete="off" placeholder="e.g. Town square — overview"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-location">Location *</label><input id="camera-location" name="location" type="text" maxlength="100" required autocomplete="off" placeholder="City, district or street"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-address">Address / position details</label><input id="camera-address" name="address" type="text" maxlength="140" autocomplete="off" placeholder="e.g. north entrance, pole 04"></div>
+        <div class="camera-form-field"><label for="camera-date">Registration date *</label><input id="camera-date" name="date" type="date" required></div>
+        <div class="camera-form-field"><label for="camera-time">Registration time *</label><input id="camera-time" name="time" type="time" required></div>
+        <div class="camera-form-field"><label for="camera-timezone">Time zone *</label><select id="camera-timezone" name="timeZone" required><option value="Europe/Amsterdam">Europe/Amsterdam</option><option value="UTC">UTC</option><option value="Europe/London">Europe/London</option><option value="Europe/Brussels">Europe/Brussels</option><option value="Europe/Berlin">Europe/Berlin</option></select></div>
+        <div class="camera-form-field"><label for="camera-install-date">Installation date</label><input id="camera-install-date" name="installationDate" type="date"></div>
+        <div class="camera-form-field"><label for="camera-type">Camera type *</label><select id="camera-type" name="type" required><option value="fixed">Fixed</option><option value="dome">Dome</option><option value="ptz">PTZ / pan-tilt-zoom</option><option value="bullet">Bullet</option><option value="panoramic">Panoramic</option></select></div>
+        <div class="camera-form-field"><label for="camera-status">Status *</label><select id="camera-status" name="status" required><option value="active">Active</option><option value="maintenance">Maintenance</option><option value="inactive">Inactive</option></select></div>
+        <div class="camera-form-field"><label for="camera-latitude">Latitude *</label><input id="camera-latitude" name="latitude" type="number" min="-90" max="90" step="any" required inputmode="decimal"></div>
+        <div class="camera-form-field"><label for="camera-longitude">Longitude *</label><input id="camera-longitude" name="longitude" type="number" min="-180" max="180" step="any" required inputmode="decimal"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-direction">Viewing direction / coverage</label><input id="camera-direction" name="direction" type="text" maxlength="100" placeholder="e.g. north-east, entrance and footpath"></div>
+        <div class="camera-form-field"><label for="camera-verified-date">Last verified date</label><input id="camera-verified-date" name="lastVerifiedDate" type="date"></div>
+        <div class="camera-form-field"><label for="camera-verified-time">Verification time</label><input id="camera-verified-time" name="lastVerifiedTime" type="time"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-operator">Operator / organisation</label><input id="camera-operator" name="operator" type="text" maxlength="100" placeholder="e.g. fictional municipal department"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-source">Source / reference</label><input id="camera-source" name="source" type="text" maxlength="140" placeholder="e.g. sample register, record ID or source note"></div>
+        <div class="camera-form-field camera-form-wide"><label for="camera-notes">Notes</label><textarea id="camera-notes" name="notes" rows="3" maxlength="300" placeholder="Additional information about this record…"></textarea></div>
+      </div>
+      <p class="camera-form-help" id="camera-code-help">The camera ID is generated automatically. Use fictional information in this demonstration.</p>
+      <div class="camera-dialog-actions"><button type="button" class="button ghost" id="camera-cancel">Cancel</button><button type="submit" class="button primary" id="camera-save">Save record</button></div>
+    </form>
+  </dialog>
+
+  <script src="../camera.js?v=camera-tracker-3" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

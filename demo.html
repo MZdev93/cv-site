@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doolhof-robot — Marlon</title>
+  <meta name="description" content="Interactieve demo van Marlon's LEGO-robot doolhofproject — een Python-robot die zelfstandig een doolhof navigeert.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/demo.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/demo.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/demo.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/demo.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Doolhof-robot — Marlon">
+  <meta property="og:description" content="Interactieve demonstratie van een LEGO-robot die een doolhof navigeert.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/demo.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:image:alt" content="Marlon's portfolio — interactieve LEGO-doolhofrobotdemo">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="/cv-site/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=live-activity-1">
+  <noscript>
+    <style>#theme-toggle { display: none; }</style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar inhoud</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="./" class="button ghost">← Terug naar de CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Schakel naar ander thema">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <nav class="lang-switch" aria-label="Taal / Language">
+            <ul role="list">
+              <li><a href="./demo.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li>
+              <li><a href="en/demo.html" lang="en" hreflang="en">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <h1>Doolhof-robot</h1>
+      <p class="role">Interactieve demo — LEGO-robot doolhofnavigatie</p>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="wat">
+        <h2 id="wat">Wat is dit?</h2>
+        <p>
+          In 2021 bouwde ik een LEGO-robot die zelfstandig een doolhof moest
+          doorlopen. De fysieke robot gebruikte sensordata om lokaal
+          bewegingsbeslissingen te nemen en door het doolhof te navigeren.
+        </p>
+        <p>
+          De demo hieronder is een browsergebaseerde JavaScript-visualisatie
+          van die navigatieprincipes. Een doolhof wordt willekeurig gegenereerd;
+          vervolgens kan een muurvolger of breadth-first search (BFS) een route
+          naar de uitgang vinden. De simulatie is dus geen exacte kopie van de
+          Python-code of de fysieke robot.
+        </p>
+      </section>
+
+      <section aria-labelledby="demo">
+        <h2 id="demo">Probeer het</h2>
+
+        <figure
+          class="maze-figure"
+          tabindex="0"
+          aria-keyshortcuts="W A S D ArrowUp ArrowDown ArrowLeft ArrowRight F B N"
+          aria-label="Interactief doolhof. Geef dit gebied toetsenbordfocus om met WASD of de pijltjestoetsen te bewegen. Gebruik F voor muurvolger, B voor kortste pad en N voor een nieuw doolhof."
+          aria-describedby="maze-hint">
+          <svg id="maze"></svg>
+          <figcaption>
+            <span class="legend legend-start">Start</span>
+            <span class="legend legend-end">Doel</span>
+            <span class="legend legend-player">Jij</span>
+            <span class="legend legend-robot">Robot</span>
+            <span class="legend legend-path">Route</span>
+          </figcaption>
+        </figure>
+
+        <div class="maze-controls no-print">
+          <button type="button" class="button primary" id="solve-wall">Los op (muurvolger)</button>
+          <button type="button" class="button" id="solve-bfs">Los op (kortste pad)</button>
+          <button type="button" class="button ghost" id="new-btn">Nieuw doolhof</button>
+          <label class="maze-speed" for="speed">
+            Snelheid
+            <select id="speed">
+              <option value="0.65">Langzaam</option>
+              <option value="1" selected>Normaal</option>
+              <option value="1.5">Snel</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="maze-pad no-print" role="group" aria-label="Beweeg de speler">
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="up" aria-label="Omhoog">↑</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="left" aria-label="Links">←</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="right" aria-label="Rechts">→</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+          <button type="button" class="icon-button" data-maze-move="down" aria-label="Omlaag">↓</button>
+          <span class="maze-pad-spacer" aria-hidden="true"></span>
+        </div>
+
+        <aside
+          class="maze-activity no-print"
+          id="maze-activity"
+          data-phase="idle"
+          aria-labelledby="maze-activity-title"
+          aria-live="off">
+          <div class="maze-activity-header">
+            <div>
+              <p class="maze-activity-eyebrow">Live activiteit</p>
+              <h3 id="maze-activity-title">Klaar om te starten</h3>
+            </div>
+            <span class="maze-activity-status" id="maze-activity-status">Gereed</span>
+          </div>
+          <p class="maze-activity-description" id="maze-activity-description">
+            Kies een algoritme om te zien hoe het het doolhof verkent en de uitgang bereikt.
+          </p>
+          <dl class="maze-activity-metrics">
+            <div>
+              <dt id="maze-activity-primary-label">Verkende cellen</dt>
+              <dd id="maze-activity-primary-value">—</dd>
+            </div>
+            <div>
+              <dt id="maze-activity-secondary-label">Route-stappen</dt>
+              <dd id="maze-activity-secondary-value">—</dd>
+            </div>
+          </dl>
+          <div class="maze-activity-progress" id="maze-activity-progress" data-visible="false">
+            <div class="maze-activity-progress-heading">
+              <span id="maze-progress-label">Voortgang</span>
+              <output id="maze-progress-value">0%</output>
+            </div>
+            <div
+              class="maze-progress-track"
+              id="maze-progress-track"
+              role="progressbar"
+              aria-labelledby="maze-progress-label"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="Wacht op de start van een algoritme">
+              <span class="maze-progress-fill" id="maze-progress-fill"></span>
+            </div>
+            <p class="maze-activity-progress-note" id="maze-progress-note">Wacht op de start van een algoritme.</p>
+          </div>
+        </aside>
+
+        <p class="maze-stats" id="maze-stats" aria-live="off"></p>
+        <p class="visually-hidden" id="maze-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="maze-hint no-print" id="maze-hint">
+          Geef het doolhof toetsenbordfocus om zelf te bewegen:
+          <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> of
+          <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd>.
+          <kbd>F</kbd> muurvolger · <kbd>B</kbd> kortste pad ·
+          <kbd>N</kbd> nieuw doolhof.
+        </p>
+        <noscript>
+          <p>Voor de interactieve doolhofdemo is JavaScript nodig. De uitleg en projectinformatie blijven beschikbaar.</p>
+        </noscript>
+      </section>
+
+      <section aria-labelledby="hoe">
+        <h2 id="hoe">Hoe het werkt</h2>
+        <p>
+          Het doolhof wordt gegenereerd met een depth-first backtracking-algoritme.
+          De generator begint linksboven en kiest telkens willekeurig een nog
+          niet bezochte buurcel. Wanneer er geen onbezochte buren meer zijn,
+          gaat hij terug naar de vorige cel en zoekt verder. Dit levert een
+          perfect doolhof op: alle cellen zijn bereikbaar en tussen elk paar
+          cellen bestaat precies één route.
+        </p>
+        <p>
+          De startcel heeft een ingang aan de westzijde en de doelcel een uitgang
+          aan de oostzijde. De muurvolger begint bij de ingang, gericht naar het
+          oosten, en geeft bij iedere kruising voorrang aan rechtsaf, daarna
+          rechtdoor, linksaf en ten slotte omkeren. In dit doolhof zonder lussen
+          kan de rechterhandregel de uitgang bereiken.
+        </p>
+        <p>
+          De knop <strong>Kortste pad</strong> gebruikt breadth-first search (BFS).
+          Dit algoritme verkent de bereikbare cellen laag voor laag en vindt in
+          een ongewogen doolhof een route met het kleinste aantal stappen. In
+          deze browserdemo kent BFS het volledige doolhof vanaf het begin. Een
+          fysieke robot in een onbekende omgeving zou eerst passages moeten
+          ontdekken en opslaan voordat hij zo'n volledige route kan berekenen.
+        </p>
+        <p>
+          De donkere stip is jouw positie. De gekleurde stip is de robot die
+          het gekozen algoritme uitvoert. Je kunt zelf bewegen terwijl de robot
+          stilstaat; tijdens een automatische oplossing wordt handmatige
+          beweging tijdelijk gepauzeerd. De groene markering verschijnt wanneer
+          je zelf het doel bereikt.
+        </p>
+        <p>
+          Een eenvoudige muurvolger is niet geschikt voor ieder willekeurig
+          doolhof. In doolhoven met lussen kan hij in een cyclus terechtkomen
+          en de uitgang missen. Daarom gebruikt deze demo een perfect doolhof
+          met een expliciete ingang en uitgang.
+        </p>
+        <p>
+          De JavaScript-broncode van de browserdemo staat op
+          <a href="https://github.com/MZdev93/cv-site/blob/main/demo.js">GitHub</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <p><a href="./" class="button ghost">← Terug naar de CV</a></p>
+      <p>Onderdeel van <a href="./">de CV-site</a>.</p>
+    </footer>
+  </div>
+
+  <script src="demo.js?v=live-activity-1" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

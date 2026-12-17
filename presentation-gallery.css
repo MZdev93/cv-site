@@ -1,0 +1,235 @@
+/* Presentation trainer — original screenshot gallery */
+.presentation-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: 1.5rem;
+}
+
+.presentation-shot {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.presentation-shot:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.presentation-shot__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.presentation-shot__open:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.presentation-shot__media {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1920 / 1030;
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.presentation-shot__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.presentation-shot__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  background:
+    linear-gradient(135deg, transparent 49.8%, var(--line) 50%, transparent 50.2%),
+    var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+.presentation-shot__placeholder strong {
+  color: var(--fg);
+  font-size: var(--step--1);
+}
+
+.presentation-shot__placeholder span,
+.presentation-shot__placeholder code {
+  font-size: var(--step--2);
+}
+
+.presentation-shot__placeholder code {
+  overflow-wrap: anywhere;
+}
+
+.presentation-shot__placeholder[hidden] {
+  display: none;
+}
+
+.presentation-shot__hint {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.45rem 0.75rem;
+  color: var(--muted);
+  font-size: var(--step--2);
+  letter-spacing: 0.02em;
+}
+
+.presentation-shot__open:hover .presentation-shot__hint {
+  color: var(--accent);
+}
+
+.presentation-shot figcaption,
+.presentation-shot > figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--fg);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.presentation-shot__number {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.presentation-lightbox {
+  position: fixed;
+  inset: 0;
+  width: min(96vw, 1600px);
+  max-width: none;
+  max-height: 96svh;
+  margin: auto;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow-lg);
+}
+
+.presentation-lightbox[open] {
+  display: block;
+}
+
+.presentation-lightbox::backdrop {
+  background: rgb(0 0 0 / 78%);
+  backdrop-filter: blur(4px);
+}
+
+.presentation-lightbox__inner {
+  position: relative;
+  display: grid;
+  min-height: 5rem;
+  gap: 0.75rem;
+  justify-items: center;
+}
+
+.presentation-lightbox__close {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  justify-self: end;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: -2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.presentation-lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(96svh - 6.5rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.presentation-lightbox__caption {
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+@media (width <= 44rem) {
+  .presentation-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .presentation-lightbox {
+    width: 100vw;
+    max-height: 100svh;
+    border-radius: 0;
+  }
+
+  .presentation-lightbox__image {
+    max-height: calc(100svh - 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presentation-shot {
+    transition: none;
+  }
+
+  .presentation-shot:hover {
+    transform: none;
+  }
+}
+
+@media print {
+  .presentation-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .presentation-shot,
+  .presentation-lightbox {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .presentation-shot__open {
+    cursor: default;
+  }
+
+  .presentation-shot__hint,
+  .presentation-lightbox {
+    display: none !important;
+  }
+}

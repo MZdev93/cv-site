@@ -1,0 +1,27 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "layer",
+          "container",
+          "view-transition",
+          "starting-style"
+        ]
+      }
+    ],
+    "custom-property-pattern": null,
+    "selector-class-pattern": null,
+    "media-feature-range-notation": "context",
+
+    "no-descending-specificity": null,
+    "value-keyword-case": null,
+    "lightness-notation": null,
+    "hue-degree-notation": null,
+    "alpha-value-notation": null,
+    "property-no-vendor-prefix": null,
+    "font-family-name-quotes": null
+  }
+}

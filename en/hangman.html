@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python hangman — Marlon</title>
+  <meta name="description" content="Showcase of Marlon’s 2021 Python hangman game, expanded with categories, difficulty levels, hints and scoring.">
+  <meta name="author" content="Marlon">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://mzdev93.github.io/cv-site/en/hangman.html">
+  <link rel="alternate" hreflang="nl" href="https://mzdev93.github.io/cv-site/hangman.html">
+  <link rel="alternate" hreflang="en" href="https://mzdev93.github.io/cv-site/en/hangman.html">
+  <link rel="alternate" hreflang="x-default" href="https://mzdev93.github.io/cv-site/hangman.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Python hangman — Marlon">
+  <meta property="og:description" content="Showcase of Marlon’s 2021 Python hangman game, expanded with categories, difficulty levels, hints and scoring.">
+  <meta property="og:url" content="https://mzdev93.github.io/cv-site/en/hangman.html">
+  <meta property="og:image" content="https://mzdev93.github.io/cv-site/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23a8431e'/><text x='50' y='72' font-family='Georgia,serif' font-size='58' font-style='italic' fill='%23faf8f5' text-anchor='middle'>M</text></svg>">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=python-demos-1">
+  <noscript><style>#theme-toggle { display: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="actions no-print">
+        <a href="../" class="button ghost">← Back to CV</a>
+        <div class="actions-row">
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Toggle theme"><span aria-hidden="true">◐</span></button>
+          <nav class="lang-switch" aria-label="Taal / Language">
+            <ul role="list">
+              <li><a href="../hangman.html" lang="nl" hreflang="nl" >NL</a></li>
+              <li><a href="./hangman.html" lang="en" hreflang="en" aria-current="page">EN</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <h1>Python hangman</h1>
+      <p class="role">Python · 2021 · Word-guessing game</p>
+    </header>
+    <main id="main" tabindex="-1">
+      <section aria-labelledby="hangman-about">
+        <h2 id="hangman-about">About the project</h2>
+        <p>After my calculator, I also built a Hangman game in Python in 2021. The game selects a word and the player tries to guess it one letter at a time before running out of attempts.</p>
+        <p>This expanded browser adaptation adds categories, difficulty levels, hints, keyboard input, scoring and a set of game statistics. These extra game options are additions for this showcase; they are not claims about the original Python version.</p>
+      </section>
+      <section aria-labelledby="hangman-demo-heading">
+        <div class="python-demo-section-heading">
+          <div><p class="python-demo-eyebrow">PYTHON PROJECT · EXTENDED SHOWCASE</p><h2 id="hangman-demo-heading">Play hangman</h2></div>
+          <span class="python-demo-badge">SAMPLE WORDS</span>
+        </div>
+        <div class="hangman-app" id="hangman-app">
+          <div class="hangman-topbar"><div class="hangman-brand"><span aria-hidden="true">⌁</span><div><strong>WORD CHALLENGE</strong><small>PYTHON · 2021</small></div></div><div class="hangman-top-stats"><span><small>SCORE</small><strong id="hangman-score">0</strong></span><span><small>STREAK</small><strong id="hangman-streak">0</strong></span><span><small>BEST SCORE</small><strong id="hangman-best">0</strong></span></div></div>
+          <div class="hangman-controls">
+            <label>Category<select id="hangman-category"><option value="all">All categories</option><option value="daily">Everyday</option><option value="nature">Nature</option><option value="technology">Technology</option></select></label>
+            <label>Difficulty<select id="hangman-difficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+            <button type="button" class="button ghost" id="hangman-new">New word</button>
+          </div>
+          <div class="hangman-game-grid">
+            <section class="hangman-board" aria-labelledby="hangman-round-heading">
+              <div class="hangman-round-line"><p class="python-demo-eyebrow" id="hangman-round-heading">ROUND</p><span id="hangman-category-label">Everyday</span><span class="hangman-difficulty-chip" id="hangman-difficulty-label">Easy</span></div>
+              <div class="hangman-stage">
+                <svg class="hangman-drawing" viewBox="0 0 340 260" role="img" aria-labelledby="hangman-svg-title hangman-svg-desc">
+                  <title id="hangman-svg-title">Hangman drawing</title><desc id="hangman-svg-desc">The drawing shows how many attempts remain.</desc>
+                  <g class="hangman-gallows"><path d="M38 232H188M92 232V24H244V54"/><path d="M92 66L134 24"/></g>
+                  <circle id="hangman-part-head" class="hangman-part" cx="244" cy="79" r="24" hidden/>
+                  <path id="hangman-part-body" class="hangman-part" d="M244 103V166" hidden/>
+                  <path id="hangman-part-left-arm" class="hangman-part" d="M244 119L210 147" hidden/>
+                  <path id="hangman-part-right-arm" class="hangman-part" d="M244 119L278 147" hidden/>
+                  <path id="hangman-part-left-leg" class="hangman-part" d="M244 166L214 207" hidden/>
+                  <path id="hangman-part-right-leg" class="hangman-part" d="M244 166L274 207" hidden/>
+                </svg>
+                <div class="hangman-attempts"><span>Attempts left</span><strong id="hangman-misses">6 / 6</strong></div>
+              </div>
+              <div class="hangman-word" id="hangman-word" role="status" aria-label="Hidden word" aria-live="polite"></div>
+              <p class="hangman-clue"><strong>Clue:</strong> <span id="hangman-clue">—</span></p>
+              <div class="hangman-wrong"><span>Incorrect letters</span><strong id="hangman-wrong">—</strong></div>
+            </section>
+            <aside class="hangman-side">
+              <div class="hangman-side-head"><h3>Choose a letter</h3><span id="hangman-round-state">Choose a letter to begin.</span></div>
+              <div class="hangman-letters" id="hangman-letters" role="group" aria-label="Letter choices"></div>
+              <div class="hangman-actions"><button type="button" class="button ghost" id="hangman-hint">Use hint · −1 attempt</button><button type="button" class="button primary" id="hangman-next" hidden>Next word</button></div>
+              <p class="hangman-key-tip">Tip: you can also use the A–Z keys.</p>
+              <p class="hangman-message" id="hangman-message" role="status" aria-live="polite" aria-atomic="true"></p>
+            </aside>
+          </div>
+          <section class="hangman-stats-panel" aria-labelledby="hangman-stats-heading"><div class="hangman-stats-heading"><h3 id="hangman-stats-heading">Your statistics</h3><button type="button" class="button ghost" id="hangman-reset-stats">Reset statistics</button></div><dl class="hangman-stat-grid"><div><dt>Played</dt><dd id="hangman-played">0</dd></div><div><dt>Won</dt><dd id="hangman-won">0</dd></div><div><dt>Win rate</dt><dd id="hangman-winrate">0%</dd></div><div><dt>Best streak</dt><dd id="hangman-best-streak">0</dd></div></dl></section>
+        </div>
+        <p class="python-demo-disclaimer">Words and scores are sample data for this browser demo. Your best score and game statistics are stored only in this browser.</p>
+      </section>
+      <section aria-labelledby="hangman-how-heading"><h2 id="hangman-how-heading">How to play</h2><div class="python-feature-grid"><article class="python-feature-card"><h3>1. Choose letters</h3><p>Guess the hidden word by selecting letters or using your keyboard.</p></article>
+<article class="python-feature-card"><h3>2. Save your attempts</h3><p>A wrong letter draws another part of the gallows. You have six incorrect attempts.</p></article>
+<article class="python-feature-card"><h3>3. Use a hint</h3><p>A hint reveals one letter but costs one attempt.</p></article>
+<article class="python-feature-card"><h3>4. Build your score</h3><p>Winning a round earns points. More difficult words are worth more.</p></article></div></section>
+    </main>
+    <footer class="site-footer no-print"><p><a href="../" class="button ghost">← Back to CV</a></p><p>Part of the portfolio · Python learning project from 2021</p></footer>
+  </div>
+  <script src="../hangman.js?v=hangman-1" defer></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

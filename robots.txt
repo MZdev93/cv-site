@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mzdev93.github.io/cv-site/sitemap.xml
