@@ -99,7 +99,7 @@ jobs:
             index.html colofon.html 404.html demo.html quiz.html party.html presentation.html calculator.html hangman.html en/calculator.html en/hangman.html en/index.html en/colofon.html en/demo.html en/quiz.html en/party.html en/presentation.html
 
       - name: Lighthouse budget and assertions
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           staticDistDir: .
           urls: |
